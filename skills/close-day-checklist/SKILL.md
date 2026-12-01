@@ -151,7 +151,7 @@ Send only within existing authorization; retain the provider receipt. Include:
 | Applicable tax and fees | [State fee lookup](../state-fee-lookup/SKILL.md) and [review rules](../orchestrator/reference/state_fees.md#review-rules) |
 | F&I refusal preparation | [Script on this page](#fi-refusal-script) and [buyer-language preparation](#buyer-language-refusal-preparation) |
 | Financing close-day instruments | `../orchestrator/reference/payment_methods.md` |
-| CPO enrollment at close | per-OEM CPO programs in `../orchestrator/reference/` (subaru_cpo_program.md, honda_cpo_program.md, etc.) |
+| CPO enrollment at close | [CPO eligibility](../cpo-eligibility/SKILL.md) and the manufacturer's official program page |
 | HD pickup / commercial van / luxury close routing | [Close-day routing](../orchestrator/reference/vertical_playbooks.md#6-quick-reference-phase-9-close-day-routing) |
 | Lease-end options | `../orchestrator/reference/lease_playbook.md` section Lease-end options |
 

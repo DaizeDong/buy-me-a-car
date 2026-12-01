@@ -142,7 +142,7 @@ For every proposal PDF, search (Ctrl-F equivalent during Read) for each of the f
 | Add-On Line Name (Variants) | Typical Dealer Charge | Cost To Dealer / Fair-Market Alternative | Default Action |
 |---|---|---|---|
 | **GAP Insurance** (Guaranteed Asset Protection) | $695-$995 | $200-$500 from buyer's auto-insurance carrier or credit union | Decline if cash buyer; if financing, source from CU/insurance instead |
-| **VSC / Vehicle Service Contract / Extended Warranty** (also: Platinum Coverage, Premium Care, Honda Care, Toyota Platinum VSA, Subaru Added Security) | $1,495-$3,500 | $800-$2,500 from manufacturer direct or third-party (Endurance, CARCHEX) | Defer to post-other-terms; negotiate separately; verify hybrid/EV component coverage explicitly per `reference/toyota_cpo_program.md` / `ev_buyer_playbook.md` |
+| **VSC / Vehicle Service Contract / Extended Warranty** (also: Platinum Coverage, Premium Care, Honda Care, Toyota Platinum VSA, Subaru Added Security) | $1,495-$3,500 | $800-$2,500 from manufacturer direct or third-party (Endurance, CARCHEX) | Defer to post-other-terms; negotiate separately; verify hybrid/EV component coverage explicitly against the manufacturer's official terms and `ev_buyer_playbook.md` |
 | **Tire & Wheel Protection** (also: Road Hazard, T&W Coverage) | $495-$895 | $150-$300 from tire-shop direct; many credit cards include road hazard | Decline |
 | **Paint Protection / Paint Sealant** (also: Diamond Coat, Ceramic Coating, Permaplate) | $399-$899 | $0, modern clear-coat paint does not need it; cosmetic-only | **Refuse outright** (Phase 6 add-on refusal list) |
 | **Fabric / Interior Protection** (also: Scotchgard, Interior Sealant, Stain Guard) | $299-$599 | $20-$50 retail can of Scotchgard | **Refuse outright** |
@@ -332,6 +332,6 @@ Negotiation lever: ask sale price reduction of $[low] (the floor of the inherite
 ### Cross-References
 
 - Gotcha V1 (`SKILL.md`): CARFAX 1-owner is necessary but not sufficient, service records reveal maintenance; missing CVT fluid service at 60k is $300-$400 inherited cost
-- `reference/subaru_cpo_program.md`, `reference/honda_cpo_program.md`, `reference/toyota_cpo_program.md`, CPO programs include some of these expected services pre-sale; CPO premium may be net-zero if it includes the missed 60k/90k major service
+- [CPO eligibility](../../cpo-eligibility/SKILL.md): some CPO programs include some of these expected services pre-sale; CPO premium may be net-zero if it includes the missed 60k/90k major service
 - `reference/vertical_playbooks.md#part-1-pickup-truck-specifics` § 4, pickup-specific PPI items add to this list for F-150 / Silverado / Ram / Tundra / Tacoma (frame, hitch, V8 exhaust manifold, EcoBoost turbo, Hemi MDS lifters)
 - `reference/negotiation_playbook.md`, inherited-cost figure feeds Phase 6 counter as a quantified anchor ("PPI + service record gaps total $X, sale price needs to drop $X to neutralize")

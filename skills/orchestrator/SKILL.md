@@ -122,7 +122,7 @@ external operation status and the next action. Do not convert `unknown`,
 | Trade-in | [trade-in-valuator](../trade-in-valuator/SKILL.md), [trade reference](reference/trade_in.md) |
 | Private seller | [private-party playbook](reference/private_party_playbook.md) |
 | EV/PHEV | [EV buyer helper](../ev-buyer-helper/SKILL.md), [EV playbook](reference/ev_buyer_playbook.md) |
-| CPO claim | [CPO eligibility](../cpo-eligibility/SKILL.md), then only that manufacturer's reference |
+| CPO claim | [CPO eligibility](../cpo-eligibility/SKILL.md), which verifies against the manufacturer's official page |
 | Quote research | [quote-evidence-collector](../quote-evidence-collector/SKILL.md) |
 | Inspection or insurance | [ppi-scheduler](../ppi-scheduler/SKILL.md), [insurance-shopper](../insurance-shopper/SKILL.md) |
 | Truck, commercial or luxury vehicle | [vertical playbooks](reference/vertical_playbooks.md); verify current program and tax rules before use |
