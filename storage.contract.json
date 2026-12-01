@@ -498,19 +498,6 @@
       }
     },
     {
-      "artifact_id": "data-placeholder",
-      "path_pattern": "data/.gitkeep",
-      "purpose": "Empty DATA directory initialization marker.",
-      "schema": "Empty file.",
-      "producer": "Companion setup.",
-      "consumer_or_final_deliverable": "Private DATA initialization.",
-      "rebuild_or_restore": "Recreate an empty marker only when the directory needs tracking.",
-      "retention_rule": {
-        "class": "rebuildable",
-        "rule": "Keep only while needed to represent an initialized empty directory."
-      }
-    },
-    {
       "artifact_id": "dossier-source-capture-helper",
       "path_pattern": "data/dossiers/*/officials/capture_sources.py",
       "purpose": "Reviewed dossier-specific source-capture and evidence-hash helper.",
