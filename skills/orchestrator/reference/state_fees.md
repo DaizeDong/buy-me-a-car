@@ -16,7 +16,7 @@ Unsupported TAVT, weight/value-based excise, privilege taxes, local rules, lease
 
 ## Reviewed field summary
 
-The table is generated, including explicit unknowns. Use `render_state_data.py --check` to check the three reference surfaces against the JSON. “Supported” describes an implemented profile, subject to its runtime field-evidence gate; it is not a whole-state verification claim.
+The table is generated, including explicit unknowns. After editing the JSON, run `render_state_data.py --write-references`; `--check` reports drift. “Supported” describes an implemented profile, subject to its runtime field-evidence gate; it is not a whole-state verification claim.
 
 <!-- state-data:start -->
 | State | Reviewed tax rate | Doc cap | Title | Registration | Trade credit | Calculator profile |

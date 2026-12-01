@@ -10,11 +10,7 @@ from check_freshness import DEFAULT_JSON, REFERENCE_FIELDS, load, validate_datas
 ROOT = Path(__file__).resolve().parents[3]
 START = "<!-- state-data:start -->"
 END = "<!-- state-data:end -->"
-SURFACES = (
-    ROOT / "skills/orchestrator/reference/state_fees.md",
-    ROOT / "skills/otd-calculator/SKILL.md",
-    ROOT / "skills/state-fee-lookup/SKILL.md",
-)
+SURFACES = (ROOT / "skills/orchestrator/reference/state_fees.md",)
 
 
 def fmt_pct(rate):
@@ -88,7 +84,7 @@ def main():
     parser.add_argument("--unverified", action="store_true")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--write-references", action="store_true")
-    action.add_argument("--check", action="store_true", help="Verify all three generated tables match JSON")
+    action.add_argument("--check", action="store_true", help="Verify the generated table matches JSON")
     args = parser.parse_args()
     try:
         data = load(args.json)
@@ -108,8 +104,8 @@ def main():
                 elif old != new:
                     drift.append(path.relative_to(ROOT).as_posix())
             if drift:
-                raise ValueError("Generated state tables differ: " + ", ".join(drift))
-            print("Three state tables " + ("updated" if args.write_references else "verified"))
+                raise ValueError("Generated state table differs: " + ", ".join(drift))
+            print("State table " + ("updated" if args.write_references else "verified"))
         else:
             print("Reviewed values only; source dates and applicability are in field_provenance. A supported tax profile still needs a runtime freshness check and explicit fees.\n")
             print(table)

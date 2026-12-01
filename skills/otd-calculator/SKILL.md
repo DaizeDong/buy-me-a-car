@@ -7,7 +7,7 @@ description: Compute an out-the-door (OTD) estimate or reverse a target OTD into
 
 Use the installed orchestrator's `../orchestrator/scripts/otd_calculator.py`. It resolves the real repository path through Windows junctions. State fees and tax rules come from `../orchestrator/scripts/state_fees.json`; each reviewed field has its own source and effective scope.
 
-The result is an **estimate** with explicit fee inputs. A successful calculation does not confirm a dealer offer or the legality/completeness of every fee. Ordinary in-state resident dealer purchases of passenger ICE vehicles are the supported transaction class. Check the current profile table below; an unsupported profile must produce an actionable refusal.
+The result is an **estimate** with explicit fee inputs. A successful calculation does not confirm a dealer offer or the legality/completeness of every fee. Ordinary in-state resident dealer purchases of passenger ICE vehicles are the supported transaction class. Check the current profile in the [state fees table](../orchestrator/reference/state_fees.md#reviewed-field-summary); an unsupported profile must produce an actionable refusal.
 
 ## Required inputs and gate
 
@@ -33,65 +33,9 @@ All amounts must be finite, nonnegative and have at most two decimal places. Rev
 - New York: 4% plus an explicitly supplied `--local` percentage for the purchaser's residence, including MCTD tax where applicable. Eligible trade is deductible. The `doc` input is only the separately stated reasonable title/registration application service, up to $175, which is exempt. A larger or differently described charge needs an itemized review.
 - Connecticut: 6.35%, or 7.75% when vehicle price including doc and taxable vehicle additions exceeds $50,000 **before trade**. Service/extended warranties are separately entered with `--warranty`, remain taxable at 6.35%, and do not go in sales or taxable vehicle additions. If a warranty alone pushes the combined price over $50,000, the profile requires an itemized tax review because the reviewed sources do not explicitly resolve that classification. Reverse calculation respects the tax jump and excludes this review interval.
 
-## Coverage table
+## Coverage
 
-“Unverified” means the stored legacy value must not be quoted as current fact. “Supported” refers to the scoped tax profile and still requires explicit fees and the runtime freshness gate. Reviewed fields carry their actual verification dates in JSON; a whole-state boolean is not evidence.
-
-<!-- state-data:start -->
-| State | Reviewed tax rate | Doc cap | Title | Registration | Trade credit | Calculator profile |
-|---|---|---|---|---|---|---|
-| AK | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| AL | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| AR | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| AZ | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| CA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| CO | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| CT | 6.35%; 7.75% over $50,000 | Unverified | Unverified | Unverified | Full eligible allowance | supported |
-| DC | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| DE | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| FL | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| GA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| HI | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| IA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| ID | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| IL | Unverified | Unverified | Unverified | Unverified | Full eligible allowance | unsupported |
-| IN | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| KS | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| KY | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| LA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MD | 6.5% | $800 | $200 | Unverified | Full eligible allowance | supported |
-| ME | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MI | 6% | Unverified | Unverified | Unverified | Up to $12,000 (2026); annual schedule | supported |
-| MN | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MO | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MS | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| MT | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NC | 3% | Unverified | Unverified | Unverified | Full eligible allowance | supported |
-| ND | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NE | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NH | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NJ | 6.625% | Unverified | Unverified | Unverified | Full eligible allowance | supported (used only) |
-| NM | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NV | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| NY | 4% + supplied local rate | $175 | Unverified | Unverified | Full eligible allowance | supported |
-| OH | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| OK | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| OR | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| PA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| RI | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| SC | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| SD | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| TN | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| TX | 6.25% | Unverified | Unverified | Unverified | Full eligible allowance | supported |
-| UT | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| VA | 4.15% | Unverified | Unverified | Unverified | No tax credit | supported |
-| VT | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| WA | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| WI | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| WV | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-| WY | Unverified | Unverified | Unverified | Unverified | Unverified | unsupported |
-<!-- state-data:end -->
+The per-state profile and reviewed-field table is generated in [state fees](../orchestrator/reference/state_fees.md#reviewed-field-summary). "Unverified" there means the stored legacy value must not be quoted as current fact; "supported" refers to the scoped tax profile and still requires explicit fees and the runtime freshness gate.
 
 ## Explicit custom arithmetic
 
