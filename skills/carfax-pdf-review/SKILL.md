@@ -5,8 +5,7 @@ description: Use to review a CARFAX, service record or dealer proposal PDF for a
 
 # Carfax & PDF Review
 
-> **Caveat**: this skill is one author's playbook + 5-scenario stress test. Verify state fees / CPO terms / EV credits / dealer practices against current sources before quoting numbers to a dealer or making financial decisions. Not tax, legal, or financial advice.
-> **last_verified**: 2026-05-18 (Phase 2C sub-skill split from orchestrator)
+> Not tax, legal or financial advice. Verify fees, program terms and dealer practices against current sources before quoting a number or deciding.
 
 Structured extraction from three common dealer-attached PDFs: CARFAX vehicle history, dealership service records, and OTD/financing proposals. Output is a typed red-flag report the buyer can act on.
 

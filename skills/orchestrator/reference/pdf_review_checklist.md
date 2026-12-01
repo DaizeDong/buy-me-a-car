@@ -1,7 +1,5 @@
 # PDF Review Checklist
 
-> **last_verified**: 2026-05-18 (skill stress test iteration 5 + P0-P5 consolidation)
-
 When dealers send PDFs, open them with the Read tool and extract specific signals. Three common PDF types:
 
 ## CARFAX Vehicle History Report

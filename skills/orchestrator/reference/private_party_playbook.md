@@ -7,8 +7,7 @@
 > add-on script, no batch outreach. Instead the risk moves to **title, tax, payment fraud, and
 > seller legitimacy**.
 >
-> **last_verified**: 2026-06-22
-> **tax/title rules web-verified this cycle**: CA, NJ, IL (see "State tax & title, verified" below).
+> **Tax and title rules** for CA, NJ and IL were checked against official sources once (see "State tax & title, verified" below); verify them again at close.
 > All other states: treat the rules here as the *shape* of the problem and verify the specific
 > state at close via `state_fees.md` + the state DMV/revenue site. **Tax basis is the single most
 > state-variable fact in this entire playbook, never quote a number without state-specific

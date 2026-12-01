@@ -1,5 +1,5 @@
 // Public tool workflow; no buyer records or live purchase evidence.
-// Render with: python docs/diagrams/render.py
+// Render with: python <skill-smith checkout>/tools/render_diagrams.py <this repo>
 digraph workflow {
   graph [rankdir=LR, bgcolor="white", pad=0.12, nodesep=0.35, ranksep=0.24,
          splines=polyline, outputorder=edgesfirst];

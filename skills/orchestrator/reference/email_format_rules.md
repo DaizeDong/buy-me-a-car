@@ -1,9 +1,7 @@
 # Email draft format rules
 
-Historical format observation: **2026-05-18** (skill stress test iteration 5 and
-P0-P5 consolidation). The `mcp__claude_ai_Gmail__create_draft` API used in that
-check rendered drafts as plain text. Verify the current host's capabilities
-before exporting a draft; that observation does not establish present access.
+Draft as plain text. Verify the current host's mail capabilities before
+exporting a draft.
 
 ## Language and audience
 

@@ -1,7 +1,5 @@
 # EV Buyer Playbook
 
-> **last_verified**: 2026-06-22 (federal credit termination re-verified against IRS)
-
 > ## ⚠️ CRITICAL, FEDERAL EV CREDITS HAVE ENDED (as of 2026-06)
 >
 > The One Big Beautiful Bill Act (OBBBA / Public Law 119-21, signed 2025-07-04)

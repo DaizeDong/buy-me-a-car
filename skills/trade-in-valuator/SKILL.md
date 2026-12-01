@@ -5,9 +5,9 @@ description: Use to value a trade-in, handle its loan payoff, or choose trade ve
 
 # Trade-in Valuator
 
-> **Caveat**: this skill is one author's playbook + 5-scenario stress test. Verify state fees / CPO terms / EV credits / dealer practices against current sources before quoting numbers to a dealer or making financial decisions. Not tax, legal, or financial advice.
+> Not tax, legal or financial advice. Verify fees, program terms and dealer practices against current sources before quoting a number or deciding.
 
-Tax references reconciled September 22, 2026; valuation ranges require current market evidence.
+Valuation ranges require current market evidence.
 
 Narrow-trigger skill: produce a defensible trade-in valuation, decide
 separate-sell vs trade-in, and stage lien-payoff timing. Defers full reference
