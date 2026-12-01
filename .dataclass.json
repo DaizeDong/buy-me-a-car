@@ -4,7 +4,7 @@
     "FIXTURE: generated synthetic inputs; exact reproduction required.",
     "DATA: all real-run inputs and outputs; physically absent here and versioned in a PRIVATE companion."
   ],
-  "_audited": "2026-09-22: live paths include cycle criteria, inventory, quotes, documents, inbox state, feedback and model evaluation receipts. tools/runtime_paths.py confines writes to the private companion by path; tools/check_repository.py enforces physical absence in addition to pinned fleet guards.",
+  "_audited": "2026-12-01: live paths include cycle criteria, inventory, quotes, documents, inbox state, feedback and model evaluation receipts. tools/runtime_paths.py confines writes to the private companion by path; the fleet-guards data_boundary check enforces physical absence at commit time.",
   "data": [
     "cycles/",
     "inbox/",
@@ -48,12 +48,8 @@
     "skills/orchestrator/assets/research_report_config_template.json"
   ],
   "tool": [
-    "docs/superpowers/plans/*",
     "docs/diagrams/*"
   ],
-  "_tool_reasons": {
-    "docs/superpowers/plans/*": "Implementation plans for the tool, containing no actual purchase or user records."
-  },
-  "_readme_diagrams": "TOOL: docs/diagrams/ contains generic workflow drawings, rendered PNGs and their render script; no buyer records or live purchase evidence.",
+  "_readme_diagrams": "TOOL: docs/diagrams/ contains a generic workflow drawing and its rendered PNG; no buyer records or live purchase evidence.",
   "_data_home": "tools/runtime_paths.py delegates discovery to the installed fleet_guards.runtime companion resolver and checks destinations by path only; PRIVATE publication is enforced at commit time by the fleet-guards checks the .githooks shims run. Set BUY_ME_A_CAR_CONFIG to an initialized private companion; no repository or unversioned fallback."
 }
