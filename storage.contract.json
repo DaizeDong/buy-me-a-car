@@ -319,7 +319,7 @@
       "artifact_id": "companion-readme",
       "path_pattern": "README.md",
       "purpose": "Minimal private companion setup and selected final-deliverable index.",
-      "schema": "DATA.md and the companion initialization contract.",
+      "schema": "The private storage setup in the public README.",
       "producer": "Companion maintainer.",
       "consumer_or_final_deliverable": "Companion discovery and final-deliverable restoration.",
       "rebuild_or_restore": "Recreate current setup instructions from source and the selected private deliverables.",

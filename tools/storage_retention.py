@@ -1,7 +1,15 @@
 """Bound private generated storage and retire explicitly reviewed ordinary files.
 
-Payloads are never printed. Unknown paths, links, core artifacts and changed plans
-fail closed. The caller must stop writers before applying a retirement plan.
+The register is DATA/retention.json (schema: tools/storage-retention.schema.json),
+one current document whose paths are DATA-relative. List active runs, rollback
+dependencies and selected final evidence in protected_paths; a retirement entry
+needs completed work, released dependencies and a concrete reason. Stop writers,
+preview with `python -m tools.storage_retention`, then apply with `--apply`.
+Restore retired bytes from the entry's source_commit in the companion history.
+
+Generated-area admission refuses writes once usage reaches 2,000 files or 128 MiB;
+core records, final reports and their evidence are never evicted. Payloads are
+never printed. Unknown paths, links, core artifacts and changed plans fail closed.
 """
 from __future__ import annotations
 
