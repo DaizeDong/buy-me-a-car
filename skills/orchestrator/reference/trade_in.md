@@ -322,7 +322,7 @@ Skip private-party and trade-in when:
 
 EV and PHEV trades follow the same four-anchor / separate-the-negotiation mechanics above, **plus a battery overlay that the books (KBB/NADA/Black Book) systematically miss.** For any EV or PHEV trade, run this sub-path in addition to Sections 1-12.
 
-> Cross-reference: `references/ev_buyer_playbook.md` is the source of truth for EV battery health, the federal § 30D ($7,500 new) and § 25E ($4,000 used) credits (**both TERMINATED for vehicles acquired after 2025-09-30 per OBBBA, historical only; do not quote on current purchases**), and EV-specific dealer tactics. This section covers only the **trade-in side** (valuing the buyer's outgoing EV/PHEV); the buyer's *acquisition* of a used EV (formerly claiming § 25E) lives in the EV playbook.
+> Cross-reference: `reference/ev_buyer_playbook.md` is the source of truth for EV battery health, the federal § 30D ($7,500 new) and § 25E ($4,000 used) credits (**both TERMINATED for vehicles acquired after 2025-09-30 per OBBBA, historical only; do not quote on current purchases**), and EV-specific dealer tactics. This section covers only the **trade-in side** (valuing the buyer's outgoing EV/PHEV); the buyer's *acquisition* of a used EV (formerly claiming § 25E) lives in the EV playbook.
 
 ### 13a. Why the books miss EVs
 
@@ -381,9 +381,9 @@ When the buyer is *both* trading in an old EV/PHEV and buying a used EV/PHEV, ru
 
 ## Cross-References
 
-- `references/ev_buyer_playbook.md`, **EV/PHEV source of truth**: battery health, § 30D ($7,500 new) and § 25E ($4,000 used) credits (**both TERMINATED for vehicles acquired after 2025-09-30 per OBBBA, historical only**), charging/range, EV dealer tactics. This file's Section 13 covers only the trade-in (outgoing-EV) side.
-- `references/state_fees.md`, generated reviewed-field table and transaction scope
-- `references/negotiation_playbook.md`, Cold Open formula (use Round 1 cold open on no-trade ask first); add-on refusal list
+- `reference/ev_buyer_playbook.md`, **EV/PHEV source of truth**: battery health, § 30D ($7,500 new) and § 25E ($4,000 used) credits (**both TERMINATED for vehicles acquired after 2025-09-30 per OBBBA, historical only**), charging/range, EV dealer tactics. This file's Section 13 covers only the trade-in (outgoing-EV) side.
+- `reference/state_fees.md`, generated reviewed-field table and transaction scope
+- `reference/negotiation_playbook.md`, Cold Open formula (use Round 1 cold open on no-trade ask first); add-on refusal list
 - SKILL.md Phase 1, trade-in router gate (this file is loaded when gate fires YES)
 - SKILL.md Phase 6, trade negotiation steps reference this file's "Separate the negotiation" rule
 - SKILL.md Phase 9, closing checklist references this file's documentation checklist

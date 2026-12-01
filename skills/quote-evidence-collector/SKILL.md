@@ -6,7 +6,7 @@ description: Collect dated vehicle listing and written quote evidence from sourc
 # Quote Evidence Collector
 
 Collect evidence for a specific vehicle class and registration location. Follow
-[deal sources](../orchestrator/references/deal_data_sources.md) for source classes
+[deal sources](../orchestrator/reference/deal_data_sources.md) for source classes
 and capture rules. Resolve an installed skill link to its source directory
 before following relative references.
 

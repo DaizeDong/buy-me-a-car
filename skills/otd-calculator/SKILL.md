@@ -101,6 +101,6 @@ The low-level Python functions `compute_otd(sales, doc, tax_rate, title, reg, ad
 
 ## Verification and sources
 
-See [state fees and source evidence](../orchestrator/references/state_fees.md) and [state fee lookup](../state-fee-lookup/SKILL.md).
+See [state fees and source evidence](../orchestrator/reference/state_fees.md) and [state fee lookup](../state-fee-lookup/SKILL.md).
 
 When installed through directory links, resolve this SKILL.md to its source directory before following relative file paths. Those paths refer to the repository layout.

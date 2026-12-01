@@ -67,7 +67,7 @@ between the two labels without new evidence.
 
 ## Saving and review
 
-Follow `references/outbound_email_sop.md`. Local preparation is not a Gmail save.
+Follow `reference/outbound_email_sop.md`. Local preparation is not a Gmail save.
 Report a saved draft only after importing the provider receipt matching its account,
 operation ID and body hash. Preserve uncertain execution for reconciliation and
 never replay it automatically. Sending requires the buyer's authorization and is

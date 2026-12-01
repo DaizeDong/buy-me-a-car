@@ -142,7 +142,7 @@ For every proposal PDF, search (Ctrl-F equivalent during Read) for each of the f
 | Add-On Line Name (Variants) | Typical Dealer Charge | Cost To Dealer / Fair-Market Alternative | Default Action |
 |---|---|---|---|
 | **GAP Insurance** (Guaranteed Asset Protection) | $695-$995 | $200-$500 from buyer's auto-insurance carrier or credit union | Decline if cash buyer; if financing, source from CU/insurance instead |
-| **VSC / Vehicle Service Contract / Extended Warranty** (also: Platinum Coverage, Premium Care, Honda Care, Toyota Platinum VSA, Subaru Added Security) | $1,495-$3,500 | $800-$2,500 from manufacturer direct or third-party (Endurance, CARCHEX) | Defer to post-other-terms; negotiate separately; verify hybrid/EV component coverage explicitly per `references/toyota_cpo_program.md` / `ev_buyer_playbook.md` |
+| **VSC / Vehicle Service Contract / Extended Warranty** (also: Platinum Coverage, Premium Care, Honda Care, Toyota Platinum VSA, Subaru Added Security) | $1,495-$3,500 | $800-$2,500 from manufacturer direct or third-party (Endurance, CARCHEX) | Defer to post-other-terms; negotiate separately; verify hybrid/EV component coverage explicitly per `reference/toyota_cpo_program.md` / `ev_buyer_playbook.md` |
 | **Tire & Wheel Protection** (also: Road Hazard, T&W Coverage) | $495-$895 | $150-$300 from tire-shop direct; many credit cards include road hazard | Decline |
 | **Paint Protection / Paint Sealant** (also: Diamond Coat, Ceramic Coating, Permaplate) | $399-$899 | $0, modern clear-coat paint does not need it; cosmetic-only | **Refuse outright** (Phase 6 add-on refusal list) |
 | **Fabric / Interior Protection** (also: Scotchgard, Interior Sealant, Stain Guard) | $299-$599 | $20-$50 retail can of Scotchgard | **Refuse outright** |
@@ -162,7 +162,7 @@ Dealers increasingly bundle 4-6 of the above into a single "Total Protection Pac
 
 ### Math-Check Routine
 
-After scanning for add-on lines, verify the proposal's bottom-line OTD against the canonical formula (from `references/negotiation_playbook.md` § OTD Math):
+After scanning for add-on lines, verify the proposal's bottom-line OTD against the canonical formula (from `reference/negotiation_playbook.md` § OTD Math):
 
 ```
 OTD = (Sale + Doc) * (1 + StateRate) + Title + Reg + Other
@@ -188,9 +188,9 @@ If buyer explicitly wants VSC or GAP (financing buyer who didn't pre-source from
 
 - Gotcha D7 (`SKILL.md`): dealer-attached `proposal.pdf` hides actual OTD numbers, open the PDF or demand inline paste
 - Gotcha D9 (`SKILL.md`): ADM kill list, same pattern as add-on kill list but for new-car sale-price-side markups; both routines apply on new-car proposals (one scan upstream of MSRP for ADM, one scan downstream of subtotal for F&I add-ons)
-- `references/payment_methods.md` § Captive-vs-CU rebate playbook, GAP and VSC sourcing alternatives
-- `references/ev_buyer_playbook.md` § 8, EV-specific dealer tactics including the EV add-on variant of this kill list
-- `references/negotiation_playbook.md` § OTD Math, state-parameterized formula for the math check above
+- `reference/payment_methods.md` § Captive-vs-CU rebate playbook, GAP and VSC sourcing alternatives
+- `reference/ev_buyer_playbook.md` § 8, EV-specific dealer tactics including the EV add-on variant of this kill list
+- `reference/negotiation_playbook.md` § OTD Math, state-parameterized formula for the math check above
 
 ## CARFAX Accident Detail Extraction Template
 
@@ -236,8 +236,8 @@ After populating the 7-field template, send to dealer:
 
 - Gotcha V1 (`SKILL.md`): CARFAX 1-owner is necessary but not sufficient, service records reveal maintenance
 - Gotcha V2 (`SKILL.md`): require dealer-provided full CARFAX PDF or live URL, verbal "clean" has real failure rate; a real incident hid a prior minor damage event with front + left + right impact zones behind a written "clean" claim
-- `references/ppi_booking.md`, mobile PPI scope expansion when severity is Moderate or higher
-- `references/negotiation_playbook.md`, accident-finding negotiation lever sizing ($500-$3,500 per the severity table above)
+- `reference/ppi_booking.md`, mobile PPI scope expansion when severity is Moderate or higher
+- `reference/negotiation_playbook.md`, accident-finding negotiation lever sizing ($500-$3,500 per the severity table above)
 
 ## Service Record Gap Detection, Per-Brand Expected Service Table
 
@@ -332,6 +332,6 @@ Negotiation lever: ask sale price reduction of $[low] (the floor of the inherite
 ### Cross-References
 
 - Gotcha V1 (`SKILL.md`): CARFAX 1-owner is necessary but not sufficient, service records reveal maintenance; missing CVT fluid service at 60k is $300-$400 inherited cost
-- `references/subaru_cpo_program.md`, `references/honda_cpo_program.md`, `references/toyota_cpo_program.md`, CPO programs include some of these expected services pre-sale; CPO premium may be net-zero if it includes the missed 60k/90k major service
-- `references/vertical_playbooks.md#part-1-pickup-truck-specifics` § 4, pickup-specific PPI items add to this list for F-150 / Silverado / Ram / Tundra / Tacoma (frame, hitch, V8 exhaust manifold, EcoBoost turbo, Hemi MDS lifters)
-- `references/negotiation_playbook.md`, inherited-cost figure feeds Phase 6 counter as a quantified anchor ("PPI + service record gaps total $X, sale price needs to drop $X to neutralize")
+- `reference/subaru_cpo_program.md`, `reference/honda_cpo_program.md`, `reference/toyota_cpo_program.md`, CPO programs include some of these expected services pre-sale; CPO premium may be net-zero if it includes the missed 60k/90k major service
+- `reference/vertical_playbooks.md#part-1-pickup-truck-specifics` § 4, pickup-specific PPI items add to this list for F-150 / Silverado / Ram / Tundra / Tacoma (frame, hitch, V8 exhaust manifold, EcoBoost turbo, Hemi MDS lifters)
+- `reference/negotiation_playbook.md`, inherited-cost figure feeds Phase 6 counter as a quantified anchor ("PPI + service record gaps total $X, sale price needs to drop $X to neutralize")

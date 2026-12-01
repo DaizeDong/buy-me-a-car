@@ -7,7 +7,7 @@ description: Use to triage incoming Gmail dealer replies, classify each as real 
 
 Classify complete dealer messages and hand actionable replies to
 `../dealer-reply-drafter/SKILL.md`. The durable import/export protocol is in
-`../orchestrator/references/cron_monitoring.md`; it is independent of any particular
+`../orchestrator/reference/cron_monitoring.md`; it is independent of any particular
 Gmail connector or scheduler. A local replay is not proof of live mailbox access.
 
 ## Account and completeness gate

@@ -29,7 +29,7 @@ Structured extraction from three common dealer-attached PDFs: CARFAX vehicle his
 - **V2**: Read the PDF yourself with the Read tool. Never trust dealer's verbal summary. ("Just a fender bender" has masked $8k structural repairs.)
 - **D7**: Dealer proposal PDFs sometimes render as image-only or with hidden text layers that Claude cannot see. If extraction fails, ask buyer to (a) open the PDF locally and paste the line items inline, OR (b) ask dealer to paste the OTD breakdown into email body as plain text.
 
-Full gotcha list: `../orchestrator/references/pdf_review_checklist.md`.
+Full gotcha list: `../orchestrator/reference/pdf_review_checklist.md`.
 
 ## 3-Section Workflow
 
@@ -144,7 +144,7 @@ Use these ranges when accident report mentions front-impact or windshield replac
 
 For deeper templates (rental fleet detection, NJ MVI nuances, lien-release verification, full add-on per-line scripts):
 
-- `../orchestrator/references/pdf_review_checklist.md`
+- `../orchestrator/reference/pdf_review_checklist.md`
 
 ## Cross-Skill Handoffs
 

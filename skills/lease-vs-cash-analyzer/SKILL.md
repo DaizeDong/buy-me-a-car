@@ -88,8 +88,8 @@ conditional verdict when terms are missing. Report early-buyout rules as verifie
 unverified or unavailable with source dates. Keep `walk_away` and monthly ceilings
 private. Save real worksheets and analysis only through the private runtime resolver.
 
-See `../orchestrator/references/lease_playbook.md` and
-`../orchestrator/references/payment_methods.md` for the calculation procedure.
+See `../orchestrator/reference/lease_playbook.md` and
+`../orchestrator/reference/payment_methods.md` for the calculation procedure.
 The cash-purchase OTD calculator is not evidence of lease-tax support.
 
 When installed through directory links, resolve this SKILL.md to its source directory before following relative file paths. Those paths refer to the repository layout.

@@ -23,7 +23,7 @@
 4. **让证据可追溯。** 保存来源日期、原始材料、访问受阻情况和相互冲突的记录。采集到车源只说明当时看到了什么，不保证现在仍在售。
 5. **把购车记录留在私有仓。** 公开仓库是一件未初始化的工具。真实需求、报价和报告属于买家的私有伴生 Git 仓库。
 
-完整操作规则见[主技能](skills/orchestrator/SKILL.md)和[默认报告工作流](skills/orchestrator/references/report_delivery.md)。
+完整操作规则见[主技能](skills/orchestrator/SKILL.md)和[默认报告工作流](skills/orchestrator/reference/report_delivery.md)。
 
 ## 适用范围
 
@@ -117,7 +117,7 @@ python tools/runtime_paths.py cycles/example/criteria.md --write
 | `buyer_research.html` | 查看需求、检索范围、车型取舍、车源、用途适配、运输、持有风险和推荐。 |
 | `buyer_research.pdf` | 阅读或打印经过检查的报告，包含下一步和来源。 |
 
-当前研究渲染器输出中文报告。[交付工作流](skills/orchestrator/references/report_delivery.md)规定了分析内容、证据缺口、PDF 检查和部分交付的处理方式。
+当前研究渲染器输出中文报告。[交付工作流](skills/orchestrator/reference/report_delivery.md)规定了分析内容、证据缺口、PDF 检查和部分交付的处理方式。
 
 ## 技能一览
 

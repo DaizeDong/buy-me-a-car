@@ -3,7 +3,7 @@
     "description": "Public reference data. Each verified field carries its own evidence, value, review date and effective scope. Unverified legacy values are lookup leads only and must never authorize a calculation.",
     "schema_version": 2,
     "records": 51,
-    "seed_source": "skills/orchestrator/scripts/otd_calculator.py inline dicts + skills/orchestrator/references/state_fees.md All-State Summary Table & detail stubs",
+    "seed_source": "skills/orchestrator/scripts/otd_calculator.py inline dicts + skills/orchestrator/reference/state_fees.md All-State Summary Table & detail stubs",
     "seed_date": "2026-06-22",
     "field_notes": {
       "tax_state": "Headline rate; never sufficient to implement jurisdiction tax rules.",

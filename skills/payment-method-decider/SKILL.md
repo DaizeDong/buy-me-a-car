@@ -83,7 +83,7 @@ clear. If terms are missing, return a conditional comparison with the missing
 inputs. Do not initiate a loan, credit-limit change, wire, card transaction or
 external communication without the user's authorization.
 
-Use `../orchestrator/references/payment_methods.md` for cash-flow accounting and
+Use `../orchestrator/reference/payment_methods.md` for cash-flow accounting and
 `../lease-vs-cash-analyzer/SKILL.md` for lease comparisons. The purchase OTD
 calculator does not establish lender terms or lease tax treatment. Store real
 quotes, account details and calculations only in private companion data through

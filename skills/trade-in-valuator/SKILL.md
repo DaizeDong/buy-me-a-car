@@ -11,8 +11,8 @@ Tax references reconciled September 22, 2026; valuation ranges require current m
 
 Narrow-trigger skill: produce a defensible trade-in valuation, decide
 separate-sell vs trade-in, and stage lien-payoff timing. Defers full reference
-content to `../orchestrator/references/trade_in.md` and state-specific tax
-mechanics to `../orchestrator/references/state_fees.md`.
+content to `../orchestrator/reference/trade_in.md` and state-specific tax
+mechanics to `../orchestrator/reference/state_fees.md`.
 
 ## When to invoke
 
@@ -22,7 +22,7 @@ frontmatter. Skip this skill if there is no trade (Phase 1 trade gate = NO).
 
 ## 5-anchor valuation framework
 
-Per `../orchestrator/references/trade_in.md` Section 1: every trade vehicle has
+Per `../orchestrator/reference/trade_in.md` Section 1: every trade vehicle has
 four book/market valuations -- and for **EVs and PHEVs, a fifth anchor: battery
 State of Health (SoH)**. Capture every applicable anchor at Phase 1 --
 misreading them is the #1 source of buyer loss in trade-in deals.
@@ -79,7 +79,7 @@ discount**, while transferable remaining warranty is a buyer premium lever.
 > **before** trade-in value, so a big trade allowance did not slip a car under the
 > cap. Full mechanics + historical detail (price cap, MY≥2yr, dealer point-of-sale
 > transfer + IRS ECO reporting, MAGI caps, termination 2025-09-30) live in
-> `../orchestrator/references/ev_buyer_playbook.md` § 25E and `trade_in.md`
+> `../orchestrator/reference/ev_buyer_playbook.md` § 25E and `trade_in.md`
 > Section 13e (HISTORICAL). Do not conflate the two, and do not present § 25E as a
 > live buy-side credit.
 
@@ -97,7 +97,7 @@ owner? (Y/N + remaining term).**
 
 ## State trade-in tax credit matrix
 
-Use the generated reviewed-field table and field provenance in `../orchestrator/references/state_fees.md`. The production `trade_credit_for_state` helper handles verified trade rules; use `compute_state_otd` for a supported complete tax profile. Do not recreate the rules in a separate skill table or a test-only helper.
+Use the generated reviewed-field table and field provenance in `../orchestrator/reference/state_fees.md`. The production `trade_credit_for_state` helper handles verified trade rules; use `compute_state_otd` for a supported complete tax profile. Do not recreate the rules in a separate skill table or a test-only helper.
 
 Illinois restored full eligible trade credit January 1, 2022. Michigan's cap is $12,000 in 2026 under its annual schedule. Maryland permits eligible trade credit on the dealer-certified taxable purchase price. Virginia does not reduce the sales-and-use tax base for trade allowance. Other state results remain subject to their recorded evidence and transaction scope.
 
@@ -163,16 +163,16 @@ desk have different incentive structures; mixing closes off negotiation.
 
 ## Cross-references
 
-- `../orchestrator/references/trade_in.md` -- full reference (4-anchor table,
+- `../orchestrator/reference/trade_in.md` -- full reference (4-anchor table,
   12-field capture, lien payoff details, ACV vs trade allowance; **Section 13 =
   EV/PHEV battery-SoH trade discount + § 25E annotation**).
-- `../orchestrator/references/ev_buyer_playbook.md` -- **EV/PHEV source of
+- `../orchestrator/reference/ev_buyer_playbook.md` -- **EV/PHEV source of
   truth**: battery health, charging/range, EV dealer tactics, and the now-terminated
   federal credits (§ 30D $7,500 new / § 25E $4,000 used / § 45W $7,500 lease, all
   TERMINATED 2025-09-30, HISTORICAL only; state rebates are the only live incentive
   layer, see the `ev-buyer-helper` CRITICAL banner). Use for the buyer's *acquisition*
   of a used EV; this skill's anchor 5 covers the *outgoing* EV trade.
-- `../orchestrator/references/state_fees.md` -- reviewed state trade fields, supported profiles and generated synthetic OTD cases.
+- `../orchestrator/reference/state_fees.md` -- reviewed state trade fields, supported profiles and generated synthetic OTD cases.
 - `../orchestrator/SKILL.md` gotcha D5 -- never mix new vs used anchors.
 
 ## Output contract

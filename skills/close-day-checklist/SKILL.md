@@ -38,10 +38,10 @@ signing requires authorization for that action and an execution receipt.
 
 - Read the actual history/title and service records for a used vehicle; for a new
   vehicle, review the window sticker and delivery inspection record. Record missing
-  pages and unresolved claims using the [PDF checklist](../orchestrator/references/pdf_review_checklist.md).
+  pages and unresolved claims using the [PDF checklist](../orchestrator/reference/pdf_review_checklist.md).
 - Buyer-facing notes use the buyer's language. The constrained dealer-email
   renderer supports ASCII English; follow its reviewed draft contract and the
-  [email SOP](../orchestrator/references/outbound_email_sop.md) for external messages.
+  [email SOP](../orchestrator/reference/outbound_email_sop.md) for external messages.
 - Keep private ceilings and negotiation notes out of dealer-facing documents.
 
 ## Close-Day Re-Confirmation (do this BEFORE buyer drives to dealer)
@@ -62,16 +62,16 @@ Any change since Phase 1 (carrier switched, branch closed for holiday, plate dec
 
 If multiple branches apply (financing + trade + EV), read and use each relevant
 checklist before preparing the close-day plan. Record not applicable or unknown
-with a reason. The [phase reference](../orchestrator/references/phases.md#phase-9-close)
+with a reason. The [phase reference](../orchestrator/reference/phases.md#phase-9-close)
 defines the workflow handoff.
 
 | Buyer type | Read on demand |
 |---|---|
-| Cash | [Cash-buyer checklist](references/buyer-type-checklists.md#cash-buyer) |
-| Financing | [Financing-buyer checklist](references/buyer-type-checklists.md#financing-buyer) |
-| Trade-in | [Trade-in-buyer checklist](references/buyer-type-checklists.md#trade-in-buyer) |
-| EV | [EV-buyer checklist](references/buyer-type-checklists.md#ev-buyer) |
-| Pickup truck | [Pickup-truck checklist](references/buyer-type-checklists.md#pickup-truck-buyer) |
+| Cash | [Cash-buyer checklist](reference/buyer-type-checklists.md#cash-buyer) |
+| Financing | [Financing-buyer checklist](reference/buyer-type-checklists.md#financing-buyer) |
+| Trade-in | [Trade-in-buyer checklist](reference/buyer-type-checklists.md#trade-in-buyer) |
+| EV | [EV-buyer checklist](reference/buyer-type-checklists.md#ev-buyer) |
+| Pickup truck | [Pickup-truck checklist](reference/buyer-type-checklists.md#pickup-truck-buyer) |
 
 ### EV incentive status
 
@@ -125,7 +125,7 @@ Have the buyer review the wording and desired response before any external use.
 Written messages use [dealer-reply-drafter](../dealer-reply-drafter/SKILL.md);
 unsupported languages need an explicitly reviewed alternative.
 
-For Spanish or Chinese spoken preparation, read the [glossary and refusal scripts](references/buyer-language-refusal.md) on demand. Translation status: draft terminology for contextual review.
+For Spanish or Chinese spoken preparation, read the [glossary and refusal scripts](reference/buyer-language-refusal.md) on demand. Translation status: draft terminology for contextual review.
 
 ### Prepare a close-day heads-up draft
 
@@ -142,18 +142,18 @@ Send only within existing authorization; retain the provider receipt. Include:
 
 | Need | Open |
 |---|---|
-| Buyer-type close checklists | [Buyer-type checklists](references/buyer-type-checklists.md) |
-| Workflow handoff | [Phase 9](../orchestrator/references/phases.md#phase-9-close) |
+| Buyer-type close checklists | [Buyer-type checklists](reference/buyer-type-checklists.md) |
+| Workflow handoff | [Phase 9](../orchestrator/reference/phases.md#phase-9-close) |
 | Price ladder, visit questions, decision matrix and backup | [Private visit preparation](../orchestrator/assets/negotiation_prep_template.md) |
-| Lien payoff full workflow | `../orchestrator/references/trade_in.md` section 4a-4d |
-| EV federal credit status (§30D/§25E/§45W all TERMINATED 2025-09-30, historical) + live state rebates | `../orchestrator/references/ev_buyer_playbook.md` section 1; `ev-buyer-helper` CRITICAL banner |
-| Pickup-specific PPI items | [Equipment and inspection](../orchestrator/references/vertical_playbooks.md#3-factory-equipment-modifications-and-inspection) |
-| Applicable tax and fees | [State fee lookup](../state-fee-lookup/SKILL.md) and [review rules](../orchestrator/references/state_fees.md#review-rules) |
+| Lien payoff full workflow | `../orchestrator/reference/trade_in.md` section 4a-4d |
+| EV federal credit status (§30D/§25E/§45W all TERMINATED 2025-09-30, historical) + live state rebates | `../orchestrator/reference/ev_buyer_playbook.md` section 1; `ev-buyer-helper` CRITICAL banner |
+| Pickup-specific PPI items | [Equipment and inspection](../orchestrator/reference/vertical_playbooks.md#3-factory-equipment-modifications-and-inspection) |
+| Applicable tax and fees | [State fee lookup](../state-fee-lookup/SKILL.md) and [review rules](../orchestrator/reference/state_fees.md#review-rules) |
 | F&I refusal preparation | [Script on this page](#fi-refusal-script) and [buyer-language preparation](#buyer-language-refusal-preparation) |
-| Financing close-day instruments | `../orchestrator/references/payment_methods.md` |
-| CPO enrollment at close | per-OEM CPO programs in `../orchestrator/references/` (subaru_cpo_program.md, honda_cpo_program.md, etc.) |
-| HD pickup / commercial van / luxury close routing | [Close-day routing](../orchestrator/references/vertical_playbooks.md#6-quick-reference-phase-9-close-day-routing) |
-| Lease-end options | `../orchestrator/references/lease_playbook.md` section Lease-end options |
+| Financing close-day instruments | `../orchestrator/reference/payment_methods.md` |
+| CPO enrollment at close | per-OEM CPO programs in `../orchestrator/reference/` (subaru_cpo_program.md, honda_cpo_program.md, etc.) |
+| HD pickup / commercial van / luxury close routing | [Close-day routing](../orchestrator/reference/vertical_playbooks.md#6-quick-reference-phase-9-close-day-routing) |
+| Lease-end options | `../orchestrator/reference/lease_playbook.md` section Lease-end options |
 
 ## Stop Conditions
 

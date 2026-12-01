@@ -10,7 +10,7 @@ shops or compare options does not authorize booking, payment or sharing contact
 information. Use existing authorization when its scope covers the selected shop,
 vehicle, time and cost.
 
-Follow [inspection booking](../orchestrator/references/ppi_booking.md). Resolve an
+Follow [inspection booking](../orchestrator/reference/ppi_booking.md). Resolve an
 installed skill link to its source before following relative references.
 
 ## Procedure

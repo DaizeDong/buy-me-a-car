@@ -20,7 +20,7 @@ Quick lookup for factory CPO eligibility, coverage terms, and embedded dollar va
 
 ## When NOT To Use
 
-- Luxury / heavy commercial brands (BMW, MB, Audi, Porsche, RAM HD, F-250+) - see `../orchestrator/references/vertical_playbooks.md#part-2-heavy--commercial--luxury`. **Exceptions: Lexus L/Certified, Genesis CPO, and Acura Precision Certified/Used ARE documented factory programs in this skill**, see their per-brand reference files below and the Luxury exceptions table.
+- Luxury / heavy commercial brands (BMW, MB, Audi, Porsche, RAM HD, F-250+) - see `../orchestrator/reference/vertical_playbooks.md#part-2-heavy--commercial--luxury`. **Exceptions: Lexus L/Certified, Genesis CPO, and Acura Precision Certified/Used ARE documented factory programs in this skill**, see their per-brand reference files below and the Luxury exceptions table.
 - Closing-day paperwork verification - delegate to `close-day-checklist`
 - General OTD math - delegate to `otd-calculator`
 
@@ -95,7 +95,7 @@ If the car is ineligible OR the CPO premium is wider than $2k, consider:
 2. **Independent extended warranty** (Endurance, Carchex, CARCHEX, olive): $1.8-4k for similar term. Watch claim-denial rates and authorized-repair networks. Read fine print on wear items.
 3. **Self-insure**: bank the $2-3k CPO premium and pay repairs as they come. Best for 1-2 owner cars with full service records under 60k miles.
 
-See `../orchestrator/references/vertical_playbooks.md#part-2-heavy--commercial--luxury` for luxury extended warranty notes (BMW/MB factory programs run $3-6k).
+See `../orchestrator/reference/vertical_playbooks.md#part-2-heavy--commercial--luxury` for luxury extended warranty notes (BMW/MB factory programs run $3-6k).
 
 ## Fake CPO Label Detection
 
@@ -108,7 +108,7 @@ Red flags that a "Certified" sticker is dealer-house (NOT factory CPO):
 - Vehicle age/mileage exceeds brand's eligibility (see matrix above)
 - Charges a "certification fee" but cannot produce inspection report
 
-Full red-flag list: `../orchestrator/references/vertical_playbooks.md#part-2-heavy--commercial--luxury` section "Fake CPO Label Detection".
+Full red-flag list: `../orchestrator/reference/vertical_playbooks.md#part-2-heavy--commercial--luxury` section "Fake CPO Label Detection".
 
 ## Verification Checklist (before paying CPO premium)
 
@@ -122,18 +122,18 @@ Full red-flag list: `../orchestrator/references/vertical_playbooks.md#part-2-hea
 
 For full program details (warranty granularity, transfer rules, deductibles, exclusions, model-year cutoffs):
 
-- Subaru: `../orchestrator/references/subaru_cpo_program.md`
-- Honda: `../orchestrator/references/honda_cpo_program.md`
-- Toyota: `../orchestrator/references/toyota_cpo_program.md`
-- Hyundai: `../orchestrator/references/hyundai_cpo_program.md`
-- Kia: `../orchestrator/references/kia_cpo_program.md`
-- Ford (Gold + Blue): `../orchestrator/references/ford_bluecert_program.md`
-- GM: `../orchestrator/references/gm_cpo_program.md`
-- Mazda: `../orchestrator/references/mazda_cpo_program.md`
-- Stellantis SPOTiCAR (Ram/Jeep/Chrysler/Dodge/Fiat): `../orchestrator/references/stellantis_cpo_program.md`
-- Lexus (L/Certified): `../orchestrator/references/lexus_cpo_program.md`
-- Genesis: `../orchestrator/references/genesis_cpo_program.md`
-- Acura (Precision Certified + Precision Used): `../orchestrator/references/acura_cpo_program.md`
+- Subaru: `../orchestrator/reference/subaru_cpo_program.md`
+- Honda: `../orchestrator/reference/honda_cpo_program.md`
+- Toyota: `../orchestrator/reference/toyota_cpo_program.md`
+- Hyundai: `../orchestrator/reference/hyundai_cpo_program.md`
+- Kia: `../orchestrator/reference/kia_cpo_program.md`
+- Ford (Gold + Blue): `../orchestrator/reference/ford_bluecert_program.md`
+- GM: `../orchestrator/reference/gm_cpo_program.md`
+- Mazda: `../orchestrator/reference/mazda_cpo_program.md`
+- Stellantis SPOTiCAR (Ram/Jeep/Chrysler/Dodge/Fiat): `../orchestrator/reference/stellantis_cpo_program.md`
+- Lexus (L/Certified): `../orchestrator/reference/lexus_cpo_program.md`
+- Genesis: `../orchestrator/reference/genesis_cpo_program.md`
+- Acura (Precision Certified + Precision Used): `../orchestrator/reference/acura_cpo_program.md`
 
 ## Cross-Skill Handoffs
 

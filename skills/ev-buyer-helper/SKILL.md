@@ -218,15 +218,15 @@ If lessor (captive finance) captures the $7,500 commercial clean vehicle credit 
 - Loophole used heavily for ineligible-under-§30D vehicles (foreign-assembled, over MSRP cap)
 - Verify on lease worksheet: look for "EV lease credit" or "$7,500 cap cost reduction"
 
-See `../orchestrator/references/lease_playbook.md` § EV for full mechanics.
+See `../orchestrator/reference/lease_playbook.md` § EV for full mechanics.
 
 ## Cross-References
 
-- `../orchestrator/references/ev_buyer_playbook.md` - full deep-dive
-- `../orchestrator/references/hyundai_cpo_program.md` § EV
-- `../orchestrator/references/kia_cpo_program.md` § EV
-- `../orchestrator/references/lease_playbook.md` § EV §45W
-- `../orchestrator/references/payment_methods.md` - for paying remaining balance after credit
+- `../orchestrator/reference/ev_buyer_playbook.md` - full deep-dive
+- `../orchestrator/reference/hyundai_cpo_program.md` § EV
+- `../orchestrator/reference/kia_cpo_program.md` § EV
+- `../orchestrator/reference/lease_playbook.md` § EV §45W
+- `../orchestrator/reference/payment_methods.md` - for paying remaining balance after credit
 
 ## Worked Example
 

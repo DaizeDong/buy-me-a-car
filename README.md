@@ -23,7 +23,7 @@ A useful buying decision needs comparable costs, vehicle evidence and a next ste
 4. **Make evidence traceable.** Retain source dates, original artifacts, access gaps and conflicting observations. A captured listing is evidence of what was seen, not a guarantee of current availability.
 5. **Keep purchase records private.** The public repository is an uninitialized tool. Real requirements, quotes and reports belong in the buyer's private companion Git repository.
 
-The operating rules live in the [main skill](skills/orchestrator/SKILL.md) and [default report workflow](skills/orchestrator/references/report_delivery.md).
+The operating rules live in the [main skill](skills/orchestrator/SKILL.md) and [default report workflow](skills/orchestrator/reference/report_delivery.md).
 
 ## Scope
 
@@ -117,7 +117,7 @@ Your private research package includes:
 | `buyer_research.html` | Review requirements, search coverage, model alternatives, listings, suitability, logistics, ownership risks and recommendations. |
 | `buyer_research.pdf` | Read or print the checked report, including next steps and sources. |
 
-The current research renderer produces Chinese reports. The [delivery workflow](skills/orchestrator/references/report_delivery.md) defines the required analysis, evidence gaps, PDF review and partial-delivery handling.
+The current research renderer produces Chinese reports. The [delivery workflow](skills/orchestrator/reference/report_delivery.md) defines the required analysis, evidence gaps, PDF review and partial-delivery handling.
 
 ## Skills at a glance
 

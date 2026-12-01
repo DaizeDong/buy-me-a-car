@@ -88,6 +88,6 @@ New Jersey's supported profile is used-only until the separate new-vehicle surch
 
 The old Virginia $599, New Jersey $799 and North Carolina $129 doc caps had no supporting official field evidence and were removed. Cited rules require disclosure or itemization, but the review does not claim to have proved the absence of every potentially applicable limit. These fields remain unverified until that question is resolved.
 
-[State reference and official sources](../orchestrator/references/state_fees.md) · [OTD calculator](../otd-calculator/SKILL.md).
+[State reference and official sources](../orchestrator/reference/state_fees.md) · [OTD calculator](../otd-calculator/SKILL.md).
 
 When installed through directory links, resolve this SKILL.md to its source directory before following relative file paths. Those paths refer to the repository layout.

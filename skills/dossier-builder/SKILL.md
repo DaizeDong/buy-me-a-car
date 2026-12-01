@@ -23,12 +23,12 @@ proposal is not the same choice as synthetic versus real data.
 
 ## Generate the buyer research packet
 
-Follow [report delivery](../orchestrator/references/report_delivery.md). Reuse the
+Follow [report delivery](../orchestrator/reference/report_delivery.md). Reuse the
 current private cycle, criteria and captured evidence. Produce substantive
 comparisons, configuration tradeoffs, delivered-cost uncertainties, suitability,
 ownership risks, shortlist rationale and next actions, rather than a long intake
 questionnaire or validation log. Use the
-[research schema](references/research_schema.md) to assemble structured input.
+[research schema](reference/research_schema.md) to assemble structured input.
 
 ```sh
 python skills/orchestrator/scripts/generate_research_report.py --mode live --config cycles/session/research_config.json --output cycles/session/buyer_research.html --to-pdf cycles/session/buyer_research.pdf

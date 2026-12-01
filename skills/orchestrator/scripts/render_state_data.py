@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 START = "<!-- state-data:start -->"
 END = "<!-- state-data:end -->"
 SURFACES = (
-    ROOT / "skills/orchestrator/references/state_fees.md",
+    ROOT / "skills/orchestrator/reference/state_fees.md",
     ROOT / "skills/otd-calculator/SKILL.md",
     ROOT / "skills/state-fee-lookup/SKILL.md",
 )

@@ -118,7 +118,7 @@ the user's authorization. Log outcomes under the private companion data path.
 
 ## Execution
 
-Use `assets/dealer_reply_template.md` and `references/outbound_email_sop.md` for
+Use `assets/dealer_reply_template.md` and `reference/outbound_email_sop.md` for
 structured rendering, deterministic checks and receipt-based saving. An uncertain
 provider execution must be reconciled, never automatically replayed. Offline
 workflow tests do not prove live Gmail handling or actual negotiation savings.
