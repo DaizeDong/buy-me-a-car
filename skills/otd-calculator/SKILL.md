@@ -1,6 +1,6 @@
 ---
 name: otd-calculator
-description: Compute an out-the-door (OTD) estimate or reverse a target OTD into a sales-price ceiling using verified, explicitly supported state rules. Triggers include "compute OTD", "OTD math", "what's my OTD", "reverse OTD to sale price", "算 OTD", "算总价", "calcula el precio final del carro", and "calcula el precio total con impuestos y cargos".
+description: Use to compute an out-the-door price or reverse a target OTD into a sale price. Triggers include "compute OTD", "what's my OTD", "算 OTD", "calcula el precio final del carro".
 ---
 
 # OTD Calculator

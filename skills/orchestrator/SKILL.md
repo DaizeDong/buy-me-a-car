@@ -1,6 +1,6 @@
 ---
 name: buy-me-a-car
-description: Coordinate a US car purchase from requirements and inventory research through written quotes, negotiation, evidence review and close-day preparation. Use for "buy me a car", "help me buy a car", "find me a car", "帮我找车", "买车", or "ayudame a comprar un carro". For one specific task, load the narrow helper instead.
+description: Use to run a whole US car purchase, from requirements to close. Triggers include "buy me a car", "help me buy a car", "find me a car", "帮我找车", "买车", "ayudame a comprar un carro".
 ---
 
 # Buy Me a Car

@@ -1,6 +1,6 @@
 ---
 name: insurance-shopper
-description: Compare car insurance quotes and confirm the coverage needed before collection. Use for "shop car insurance", "insurance binder", "车险报价", or "seguro de auto".
+description: Use to compare car insurance quotes and confirm coverage before collection. Triggers include "shop car insurance", "insurance binder", "车险报价", "seguro de auto".
 ---
 
 # Insurance Shopper

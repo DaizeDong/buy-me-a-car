@@ -1,7 +1,7 @@
 {
   "name": "buy-me-a-car",
   "version": "0.2.2",
-  "description": "Sixteen skills for US car research, verified OTD calculations, constrained dealer drafts, durable inbox imports and evidence-backed dossiers. Real records require a private companion. External mail, scheduling and bookings depend on authorized host integrations.",
+  "description": "Use to buy a car in the US: research, OTD math, state fees, dealer replies, vehicle documents, CPO, lease, trade-in, payment and close-day checks.",
   "author": {
     "name": "DaizeDong"
   },
@@ -19,12 +19,7 @@
     "CPO",
     "PPI",
     "insurance",
-    "negotiation",
     "multi-skill",
-    "Subaru",
-    "Honda",
-    "Toyota",
-    "Ford",
     "automotive",
     "workflow",
     "gmail",

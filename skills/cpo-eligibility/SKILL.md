@@ -1,6 +1,6 @@
 ---
 name: cpo-eligibility
-description: Use to check whether a used car qualifies for factory Certified Pre-Owned and whether the CPO premium is worth it. Triggers include "is this car CPO eligible", "should I pay for CPO", "es un auto certificado".
+description: Use to check whether a used car is factory CPO eligible and whether the premium is worth it. Triggers include "is this car CPO eligible", "should I pay for CPO", "es certificado".
 ---
 
 # CPO Eligibility Check

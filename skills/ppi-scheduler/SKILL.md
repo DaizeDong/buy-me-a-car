@@ -1,6 +1,6 @@
 ---
 name: ppi-scheduler
-description: Plan and arrange an independent pre-purchase inspection, compare written findings and confirm booking terms. Use for "book pre-purchase inspection", "schedule PPI", "预约验车", or "inspeccion antes de comprar".
+description: Use to arrange an independent pre-purchase inspection and compare its findings. Triggers include "book a PPI", "schedule an inspection", "预约验车", "inspeccion antes de comprar".
 ---
 
 # Pre-purchase Inspection

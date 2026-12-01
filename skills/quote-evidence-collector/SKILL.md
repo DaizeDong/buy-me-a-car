@@ -1,6 +1,6 @@
 ---
 name: quote-evidence-collector
-description: Collect dated vehicle listing and written quote evidence from source pages or supplied documents. Use for "collect quote evidence", "find quote screenshots", "Reddit OTD reports", "搜集报价截图", "找证据图", or "buscar capturas de cotizaciones".
+description: Use to collect dated listing and written quote evidence from pages or documents. Triggers include "collect quote evidence", "Reddit OTD reports", "搜集报价截图", "buscar cotizaciones".
 ---
 
 # Quote Evidence Collector

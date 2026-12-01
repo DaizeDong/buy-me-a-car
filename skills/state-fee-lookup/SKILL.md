@@ -1,6 +1,6 @@
 ---
 name: state-fee-lookup
-description: Look up reviewed tax rates, doc-fee limits, title fees, registration rules and trade credit for US states and DC, with explicit unknown fields and source verification. Triggers include "what's the doc fee in X", "NJ sales tax rate", "Texas DMV fees", "州的税率", "doc fee cap", "trade-in credit", and "cual es la tasa de impuesto del estado".
+description: Use to look up a US state's car sales tax, doc fee cap, title, registration or trade credit. Triggers include "doc fee in NJ", "Texas DMV fees", "州的税率", "impuesto del estado".
 ---
 
 # State Fee Lookup

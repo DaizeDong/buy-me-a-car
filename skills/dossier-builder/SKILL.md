@@ -1,6 +1,6 @@
 ---
 name: dossier-builder
-description: Generate complete buyer research reports and dealer proposals as HTML and PDF. Use for vehicle comparisons, market research, shortlists and default report delivery during a car-buying workflow. Triggers include "build dossier", "generate market research PDF", "dealer dossier", "decision document", "make dossier for dealer", "生成 dossier", "制作 PDF", "完整购车报告", "generar el dossier para el concesionario", and "crear el PDF de investigacion de mercado".
+description: Use to render a buyer research report or dealer proposal as HTML/PDF. Triggers include "build dossier", "market research PDF", "生成购车报告", "crear el PDF de investigacion".
 ---
 
 # Decision Dossier Builder

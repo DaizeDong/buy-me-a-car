@@ -1,6 +1,6 @@
 ---
 name: carfax-pdf-review
-description: Use to analyze a dealer-attached PDF, CARFAX vehicle history report, service records, or OTD proposal, and extract accident detail, service gaps, F&I add-on hidden costs. Triggers include "review this CARFAX", "analyze service records", "what's in this proposal PDF", "did dealer hide add-ons", "看下 CARFAX", "审 PDF", "F&I add-on detection", and Spanish phrases "revisar este CARFAX", "analizar el historial del vehiculo en este PDF".
+description: Use to review a CARFAX, service record or dealer proposal PDF for accidents, gaps or hidden add-ons. Triggers include "review this CARFAX", "看下 CARFAX", "revisar este CARFAX".
 ---
 
 # Carfax & PDF Review

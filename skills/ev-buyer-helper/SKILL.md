@@ -1,6 +1,6 @@
 ---
 name: ev-buyer-helper
-description: Use when buying an EV or plug-in hybrid. Triggers include "EV incentives", "is the $7,500 credit still available", "NACS adapter", "home charging", "EV battery health", "买电车", "电车补贴", "comprar un carro electrico".
+description: Use when buying an EV or plug-in hybrid. Triggers include "EV incentives", "is the $7,500 credit still available", "NACS adapter", "EV battery health", "买电车", "carro electrico".
 ---
 
 # EV Buyer Helper
