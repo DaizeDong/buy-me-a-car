@@ -18,8 +18,3 @@ sales@dealer-domain.edealerhub.com    # the eDealerHub CRM auto-mail sender patt
 718-229-7594                          # Lemon Protector PPI shop, published line (ppi_booking.md)
 844-997-3624                          # YourMechanic national PPI booking line (ppi_booking.md)
 
-# PA tax-rate example ZIPs in the state-fee table. Reference data about a state's flat rate, not a
-# residence -- the table names three of them side by side.
-19010                                 # Bryn Mawr PA, flat-6% example row (state-fee-lookup)
-19406                                 # King of Prussia PA, same table
-19380                                 # West Chester PA, same table

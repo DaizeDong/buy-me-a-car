@@ -1,6 +1,6 @@
 # US vehicle tax and fee reference
 
-The dataset in `data/state_fees.json` contains 51 jurisdiction records. Its field evidence is the authority for this tool; an inherited boolean or timestamp is not proof. Legacy values without field-level official evidence remain unverified, are hidden in the generated table and cannot authorize a calculation.
+The dataset in `skills/orchestrator/scripts/state_fees.json` contains 51 jurisdiction records. Its field evidence is the authority for this tool; an inherited boolean or timestamp is not proof. Legacy values without field-level official evidence remain unverified, are hidden in the generated table and cannot authorize a calculation.
 
 The old prose tables contained contradictory taxes, title amounts, fee caps and trade rules. This reference now displays only reviewed fields and links to their evidence. It does not claim a complete 51-state legal or DMV-fee audit.
 

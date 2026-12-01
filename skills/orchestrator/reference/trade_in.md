@@ -85,7 +85,7 @@ If implied ACV is far below KBB Trade-In, the trade allowance is shell.
 
 ## 3. State Trade-In Tax Credit Matrix
 
-Read the reviewed trade rule and calculation scope in `state_fees.md` and `data/state_fees.json`. Do not maintain a second all-state matrix here. A jurisdiction with no general sales tax may still impose vehicle excise, use, privilege or document taxes, and local rules can apply.
+Read the reviewed trade rule and calculation scope in `state_fees.md` and `skills/orchestrator/scripts/state_fees.json`. Do not maintain a second all-state matrix here. A jurisdiction with no general sales tax may still impose vehicle excise, use, privilege or document taxes, and local rules can apply.
 
 - Maryland permits eligible trade allowance against the dealer-certified purchase price, including the dealer processing charge. Do not describe Maryland as a historical no-credit or partial-credit state.
 - Illinois restored full eligible like-kind trade credit on January 1, 2022. The $10,000 limitation applied only during 2020 and 2021.

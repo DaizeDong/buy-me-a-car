@@ -14,7 +14,7 @@ import sys
 
 from check_freshness import REQUIRED_RULE_FIELDS, assess_field, load, parse_date, require_fields, validate_dataset
 
-DATA_PATH = Path(__file__).resolve().parents[3] / "data/state_fees.json"
+DATA_PATH = Path(__file__).resolve().parent / "state_fees.json"
 CENT = Decimal("0.01")
 ZERO = Decimal("0.00")
 MAX_MONEY = Decimal("1000000000")

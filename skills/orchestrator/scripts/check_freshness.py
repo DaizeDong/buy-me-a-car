@@ -12,7 +12,7 @@ import re
 import sys
 from urllib.parse import urlparse
 
-DEFAULT_JSON = Path(__file__).resolve().parents[3] / "data/state_fees.json"
+DEFAULT_JSON = Path(__file__).resolve().parent / "state_fees.json"
 DEFAULT_STALE_MONTHS = 3
 STATE_CODES = frozenset("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
 REFERENCE_FIELDS = ("tax_state", "tax_mechanism", "doc_cap", "title", "reg_1yr", "trade_credit", "ev_reg_surcharge")
