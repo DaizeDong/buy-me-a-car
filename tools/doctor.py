@@ -117,7 +117,7 @@ def diagnose(target=None, *, check_private=False):
             "mail_transport": "manual import/export adapter protocol available",
             "gmail": "not verified; requires an installed, authorized host adapter",
             "scheduler": "not verified; repository installs no background service",
-            "model": "not called; use the opt-in eval for actual model evidence",
+            "model": "not called; a model is used only during a real buying session",
             "pdf": "not rendered; browser and pypdf discovery are readiness checks only",
         },
     }
