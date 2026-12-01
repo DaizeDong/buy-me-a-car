@@ -5,7 +5,8 @@ type: software
 authors:
   - alias: DaizeDong
 abstract: "Agent skills for a US car purchase: research, OTD math, state fees, dealer replies, document review and close-day checks. Real records live in a private companion."
-version: "0.2.2"
+version: "1.0.0"
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/DaizeDong/buy-me-a-car"
 url: "https://github.com/DaizeDong/buy-me-a-car"

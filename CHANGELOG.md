@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.0.0] - 2026-12-01
+
+### Changed
+- A broad buying request delivers a private comparison and buyer research HTML/PDF after the first research pass, with zero written quotes and unknown costs shown; outward dealer proposals still require complete quotes.
+- Real purchase records go only to a PRIVATE companion selected by `BUY_ME_A_CAR_DATA_DIR`, `BUY_ME_A_CAR_CONFIG` or a sibling `buy-me-a-car-config`, resolved through the installed `fleet_guards` resolver and checked by path; writes fail without one.
+- OTD math uses decimal arithmetic and dated field evidence, supports CT, MD, MI, NC, NJ, NY, TX and VA dealer profiles, and refuses unsupported transactions instead of estimating.
+- Dealer drafts keep the private ceiling separate from the authorized offer; inbox imports, cursors and draft receipts survive restarts without replaying uncertain actions.
+- Dossiers validate amounts, quotes and source artifacts and verify fresh PDF output.
+- `cpo-eligibility` reads program terms from each manufacturer's official CPO page at use and records the source and date.
+- `ev-buyer-helper` states that federal clean-vehicle credits ended for vehicles acquired after 2025-09-30 and verifies state and utility incentives at use.
+- The state fee dataset lives at `skills/orchestrator/scripts/state_fees.json` and renders one table in `reference/state_fees.md`; helpers link to it.
+- Skill reference folders are named `reference/`; all 16 skill descriptions state trigger conditions only.
+- `tools/install.py` links all 16 skills idempotently; `tools/doctor.py` reports local readiness.
+
+### Removed
+- The twelve per-brand CPO program snapshots, ROADMAP, README_CN, CONFIG.md, DATA.md, `config.contract.json`, the test suite and CI, and `mileage_adjustment.py`.
+
 ## [0.2.2] - 2026-05-19
 ### Changed
 - docs: unify repo structure (Skill Repo Spec v1), philosophy-first README, bilingual top block, standardized badges.
