@@ -7,6 +7,7 @@ Research a US car purchase with 16 skills, from the first request to a compared 
 [![Skills](https://img.shields.io/badge/Skills-16-green?style=flat)](#orchestrator)
 [![Languages](https://img.shields.io/badge/Languages-EN%20%2F%20CN-blue?style=flat)](#languages)
 [![Roadmap](https://img.shields.io/badge/Roadmap-v0.2.2-purple?style=flat)](ROADMAP.md)
+[![Built with skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet?style=flat)](https://github.com/DaizeDong/skill-smith)
 
 [English](README.md) | [中文版](README_CN.md)
 
@@ -305,6 +306,10 @@ These fees are demonstration inputs, not a personalized quote. Supported profile
 - Search/browser access, Gmail, scheduling, delivery and booking depend on the host and authorization. An unavailable integration cannot be made usable by a passing local test.
 - The shipped dealer-email renderer supports ASCII English. Document language support is listed below; fixed labels do not translate arbitrary user prose.
 - Synthetic scenarios establish neither purchase savings nor real-world outcomes. There is no guaranteed response time, site coverage or page count.
+
+## Acknowledgements and Citation
+
+Built with [skill-smith](https://github.com/DaizeDong/skill-smith) v0.2.0. The scaffold and conformance checks come from skill-smith (MIT); buy-me-a-car keeps its own [LICENSE](LICENSE). To cite buy-me-a-car, use [CITATION.cff](CITATION.cff) ("Cite this repository" on GitHub).
 
 ## Languages
 

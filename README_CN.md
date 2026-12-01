@@ -7,6 +7,7 @@
 [![Skills](https://img.shields.io/badge/Skills-16-green?style=flat)](#orchestrator)
 [![Languages](https://img.shields.io/badge/Languages-EN%20%2F%20CN-blue?style=flat)](#语言)
 [![Roadmap](https://img.shields.io/badge/Roadmap-v0.2.2-purple?style=flat)](ROADMAP.md)
+[![Built with skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet?style=flat)](https://github.com/DaizeDong/skill-smith)
 
 [English](README.md) | [中文版](README_CN.md)
 
@@ -305,6 +306,10 @@ python skills/orchestrator/scripts/check_freshness.py --report-only
 - 搜索和浏览器访问、Gmail、定时运行、发送和预约都取决于宿主能力及授权。本地测试通过不能使缺失的集成变得可用。
 - 当前经销商邮件渲染器支持 ASCII 英文。文档语言支持见下表；固定标签不会自动翻译任意输入段落。
 - 合成场景不能证明购车节省或真实成交效果。没有固定响应时间、站点覆盖或页数保证。
+
+## 致谢与引用
+
+本仓库用 [skill-smith](https://github.com/DaizeDong/skill-smith) v0.2.0 构建。脚手架和规范检查来自 skill-smith（MIT）；buy-me-a-car 使用自己的 [LICENSE](LICENSE)。引用 buy-me-a-car 请用 [CITATION.cff](CITATION.cff)（GitHub 上的 "Cite this repository"）。
 
 ## 语言
 

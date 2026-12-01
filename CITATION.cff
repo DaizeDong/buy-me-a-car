@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use buy-me-a-car, please cite it as below."
+title: buy-me-a-car
+type: software
+authors:
+  - alias: DaizeDong
+abstract: "Sixteen skills for US car research, verified OTD calculations, constrained dealer drafts, durable inbox imports and evidence-backed dossiers. Real records require a private companion. External mail, scheduling and bookings depend on authorized host integrations."
+version: "0.2.2"
+license: MIT
+repository-code: "https://github.com/DaizeDong/buy-me-a-car"
+url: "https://github.com/DaizeDong/buy-me-a-car"
+references:
+  - type: software
+    title: skill-smith
+    authors:
+      - alias: DaizeDong
+    version: "0.2.0"
+    license: MIT
+    repository-code: "https://github.com/DaizeDong/skill-smith"
+    url: "https://github.com/DaizeDong/skill-smith"
