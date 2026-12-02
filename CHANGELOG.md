@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.1.0] - 2026-12-02
+
+### Added
+- `config.schema.json` declares the configuration up front: settings `/render/pdf_timeout_seconds` (default 60, `--pdf-timeout` for one run) and `/render/browser` (default null, probes installed browsers; `CHROME_BIN` overrides). CONFIG.md is generated from it.
+- `skills/orchestrator/scripts/config_cli.py` initializes, inspects and migrates the private companion (`where`, `init`, `set`, `unset`, `show`, `doctor`, `migrate`); `skill_config.py` loads and validates settings.
+- `settings.json.example` is a generated synthetic example of the settings document.
+
+### Changed
+- Config schema 1. Migrating a companion from v1.0.1 moves fee-source captures from `.firecrawl/` to `data/fee-sources/`, joins a nested `data/data/eval/` into `data/eval/`, and writes the `.skill-config.json` stamp; run `config_cli.py migrate`, then `--apply --previous-release v1.0.1`, and commit in the companion.
+- Live PDF rendering needs a migrated companion; dossier `--pdf-timeout` now accepts values above zero through 300 seconds, as the research report already did.
+- `jsonschema>=4.17` is a requirement; `tools/doctor.py` checks it.
+- The selection record is `.skill-profile.json`; the README badge row is generated.
+
 ## [1.0.1] - 2026-12-02
 
 ### Added
