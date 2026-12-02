@@ -32,7 +32,12 @@ def _package(module):
         return "missing", "Install the package in this Python environment."
     except Exception as exc:
         return "blocked", f"Import failed: {type(exc).__name__}."
-    return "pass", "Import succeeded; version " + str(getattr(loaded, "__version__", "unknown")) + "."
+    try:
+        from importlib.metadata import PackageNotFoundError, version
+        found = version({"yaml": "PyYAML", "fleet_guards.runtime": "fleet_guards"}.get(module, module))
+    except (ImportError, PackageNotFoundError):
+        found = "unknown"
+    return "pass", f"Import succeeded; version {found}."
 
 
 def _executable(name):
