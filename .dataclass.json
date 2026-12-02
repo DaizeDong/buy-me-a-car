@@ -33,6 +33,7 @@
   ],
   "fixture": [
     "retention.json.example",
+    "settings.json.example",
     "examples/01_used_outback_ct_cash.md",
     "examples/02_new_rav4_hybrid_pa_financing.md",
     "examples/03_used_crv_ca_trade.md",

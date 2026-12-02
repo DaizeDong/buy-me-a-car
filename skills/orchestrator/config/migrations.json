@@ -1,0 +1,15 @@
+{
+  "transitions": [
+    {
+      "from": 0, "to": 1, "kind": "transform", "module": "0001_from_legacy.py",
+      "summary": "Adopt config.schema.json; PDF settings come from settings /render, fee-source captures move from .firecrawl/ to data/fee-sources/, and the nested data/data/eval joins data/eval",
+      "legacy_markers": ["data/retention.json", ".firecrawl/*", "data/cycles/**", "data/dossiers/**"],
+      "sources": ["data/retention.json"],
+      "legacy_env": [],
+      "data_moves": [
+        {"from": ".firecrawl", "to": "data/fee-sources"},
+        {"from": "data/data/eval", "to": "data/eval"}
+      ]
+    }
+  ]
+}

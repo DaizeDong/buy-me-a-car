@@ -20,6 +20,31 @@ import sys
 import tempfile
 from pathlib import Path
 
+SCRIPTS = Path(__file__).resolve().parent
+
+
+def render_settings(cli=None, *, live):
+    """settings /render (pdf_timeout_seconds, browser) from config.schema.json, see CONFIG.md.
+
+    Live runs read the private companion and fail without one. A demo run without a companion uses
+    the schema defaults plus declared env and flags; it reads no file outside the schema.
+    """
+    if str(SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS))
+    import skill_config
+    try:
+        try:
+            return dict(skill_config.load_config(__file__, cli=cli).get("settings", "/render"))
+        except skill_config.Uninitialized:
+            if live:
+                raise
+        view, problems = skill_config.Skill(__file__).effective({}, os.environ, dict(cli or {}))
+        if problems:
+            raise skill_config.ConfigError(chr(10).join(problems))
+        return view["settings"]["render"]
+    except skill_config.ConfigProblem as exc:
+        raise RuntimeError("%s: %s" % (type(exc).__name__, exc)) from None
+
 
 def load_config(path):
     """Load YAML (preferred) or JSON config. Always reads as UTF-8 explicitly."""
@@ -416,7 +441,8 @@ def main():
     parser.add_argument("--template", help="One of the shipped EN/CN/ES templates")
     parser.add_argument("--output", required=True, help="HTML path (live: private DATA only)")
     parser.add_argument("--to-pdf", help="Optional PDF path (live: private DATA only)")
-    parser.add_argument("--pdf-timeout", type=float, default=60, help="Renderer timeout in seconds (default 60)")
+    parser.add_argument("--pdf-timeout", type=float, default=argparse.SUPPRESS,
+                        help="Renderer timeout in seconds for this run (settings /render/pdf_timeout_seconds, default 60)")
     parser.add_argument("--strict", action="store_true", help="Compatibility flag; validation is always strict")
     args = parser.parse_args()
     try:
@@ -448,7 +474,8 @@ def main():
         output_path.write_text(result, encoding="utf-8")
         print(f"HTML written ({args.mode}): {output_path}")
         if pdf_path:
-            html_to_pdf(output_path, pdf_path, timeout=args.pdf_timeout)
+            render = render_settings({k: v for k, v in vars(args).items() if k == "pdf_timeout"}, live=args.mode == "live")
+            html_to_pdf(output_path, pdf_path, timeout=render["pdf_timeout_seconds"], browser=render["browser"])
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"Error: {exc}\n")
 
@@ -535,8 +562,11 @@ def _chrome_candidates():
     return [p for p in paths if p is not None]
 
 
-def find_chrome():
+def find_chrome(browser=None):
     """Return (binary_path, kind) for the first Chromium-family browser found.
+
+    browser is settings /render/browser (env CHROME_BIN overrides it through the loader); a
+    nonempty value must name a file and is used without probing.
 
     kind is 'chromium' for Chrome/Edge/Chromium/Brave/Vivaldi (any --headless=new
     --print-to-pdf-capable binary).
@@ -545,12 +575,10 @@ def find_chrome():
     """
     import shutil
 
-    # Allow explicit override
-    env_override = os.environ.get("CHROME_BIN")
-    if env_override:
-        if not Path(env_override).is_file():
-            raise ValueError("CHROME_BIN does not name a browser executable")
-        return env_override, "chromium"
+    if browser:
+        if not Path(browser).expanduser().is_file():
+            raise ValueError("settings /render/browser (or CHROME_BIN) does not name a browser executable")
+        return str(Path(browser).expanduser()), "chromium"
 
     for path in _chrome_candidates():
         if path.is_file():
@@ -609,7 +637,7 @@ def _no_browser_error_message():
     lines.append("  1. Install Google Chrome: https://www.google.com/chrome/")
     lines.append("  2. Or install Microsoft Edge (already on Windows 10/11 by default)")
     lines.append("  3. Or install wkhtmltopdf: https://wkhtmltopdf.org/downloads.html")
-    lines.append("  4. Or set CHROME_BIN env var to point at your Chromium binary")
+    lines.append("  4. Or set settings /render/browser (or the CHROME_BIN env var) to your Chromium binary")
     return "\n".join(lines)
 
 
@@ -640,7 +668,7 @@ def _verify_pdf(path, *, expected_notice=None):
     return len(reader.pages)
 
 
-def html_to_pdf(html_path, pdf_path, *, timeout=60):
+def html_to_pdf(html_path, pdf_path, *, timeout, browser=None):
     """Render to a fresh staging file and publish only a verified PDF."""
     html_path, pdf_path = Path(html_path).resolve(), Path(pdf_path).resolve()
     if not html_path.is_file():
@@ -649,7 +677,7 @@ def html_to_pdf(html_path, pdf_path, *, timeout=60):
         raise ValueError("HTML and PDF paths must be different")
     if not 0 < timeout <= 300:
         raise ValueError("PDF timeout must be greater than zero and at most 300 seconds")
-    chrome, _ = find_chrome()
+    chrome, _ = find_chrome(browser)
     wk = None if chrome else find_wkhtmltopdf()
     if not chrome and not wk:
         raise RuntimeError(_no_browser_error_message())

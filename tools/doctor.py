@@ -56,12 +56,12 @@ def _browser():
     module = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(module)
-        browser, kind = module.find_chrome()
-    except (OSError, ValueError, ImportError) as exc:
+        browser, kind = module.find_chrome(module.render_settings(live=False)["browser"])
+    except (OSError, ValueError, ImportError, RuntimeError) as exc:
         return "blocked", f"Browser discovery failed: {type(exc).__name__}."
     if browser:
         return "found_not_exercised", "Chromium-family browser detected; PDF rendering was not exercised."
-    return "missing", "Install Chrome, Edge or Chromium, or set CHROME_BIN to its executable."
+    return "missing", "Install Chrome, Edge or Chromium, or set settings /render/browser (or CHROME_BIN) to its executable."
 
 
 def _registration(target):
@@ -91,7 +91,7 @@ def diagnose(target=None, *, check_private=False):
     target = Path(target or Path.home() / ".agents/skills").expanduser()
     checks = [_check("python", "pass" if sys.version_info >= (3, 10) else "blocked",
                      f"Python {sys.version_info.major}.{sys.version_info.minor}; minimum 3.10.", required=True)]
-    for name, module, required in [("pyyaml", "yaml", True), ("pypdf", "pypdf", False),
+    for name, module, required in [("pyyaml", "yaml", True), ("pypdf", "pypdf", False), ("jsonschema", "jsonschema", True),
                                    ("fleet_guards", "fleet_guards.runtime", True)]:
         checks.append(_check(name, *_package(module), required=required))
     for executable, required in [("git", True), ("gh", False)]:

@@ -1,19 +1,29 @@
 {
+  "schema_version": 1,
   "selected": {
     "DATA.md": {
       "why": "users initialize, switch and prune the private companion; retention matters",
-      "watch": ["tools/runtime_paths.py", "tools/storage_retention.py", "tools/storage-retention.schema.json"]
+      "watch": [
+        "tools/runtime_paths.py",
+        "tools/storage_retention.py",
+        "tools/storage-retention.schema.json"
+      ]
     },
     "ROADMAP.md": {
       "why": "committed public work"
     },
     "examples/": {
       "why": "users need to see scenario inputs and expected checks",
-      "watch": ["tools/make_fixtures.py", "tools/fixture_recipes/"]
+      "watch": [
+        "tools/make_fixtures.py",
+        "tools/fixture_recipes/"
+      ]
     },
     "docs/diagrams/": {
       "why": "the README embeds the purchase workflow drawing",
-      "watch": ["skills/orchestrator/SKILL.md"]
+      "watch": [
+        "skills/orchestrator/SKILL.md"
+      ]
     }
   },
   "pending": {

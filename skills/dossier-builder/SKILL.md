@@ -182,8 +182,10 @@ provenance without printing local artifact paths.
 ## PDF and output checks
 
 - Chromium runs with a fresh temporary profile and `--no-pdf-header-footer`.
-- The default rendering timeout is 60 seconds; `--pdf-timeout` accepts values
-  above zero through 300 seconds.
+- The rendering timeout and browser come from settings `/render` in the private
+  companion ([CONFIG.md](../../CONFIG.md)): 60 seconds and a probed browser by
+  default. `--pdf-timeout` overrides the timeout for one run, above zero through
+  300 seconds.
 - A new staging PDF must parse, contain pages, repeat the exact mode notice on
   every page, and have no printed `file:///` URL before it replaces the requested
   output. A renderer failure or timeout

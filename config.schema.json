@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skill-config:buy-me-a-car",
+  "title": "Buy-Me-a-Car Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["settings"],
+  "properties": {
+    "settings": {"$ref": "#/$defs/settings"}
+  },
+  "x-config": {
+    "schema_version": 1,
+    "skill": "buy-me-a-car",
+    "discovery": {"env": "BUY_ME_A_CAR_CONFIG", "sibling": "buy-me-a-car-config"},
+    "documents": {"settings": {"artifact": "config-settings"}},
+    "env": {
+      "BUY_ME_A_CAR_DATA_DIR": {
+        "type": "string",
+        "description": "Selects the companion's data directory directly; it must be the data child of a private companion. BUY_ME_A_CAR_CONFIG is the usual selector."
+      }
+    },
+    "commands": {"cli": "skills/orchestrator/scripts/config_cli.py"}
+  },
+  "$defs": {
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["render"],
+      "description": "Owner choices that hold across purchases. Per-purchase inputs (criteria, quotes, report configs) are DATA under data/cycles and data/dossiers.",
+      "properties": {
+        "render": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How buyer research reports and dossiers are printed to PDF.",
+          "properties": {
+            "pdf_timeout_seconds": {
+              "type": "number", "exclusiveMinimum": 0, "maximum": 300, "default": 60,
+              "x-scope": "per-machine", "x-cli": "--pdf-timeout",
+              "description": "Seconds the PDF renderer may run before the attempt fails and any existing PDF is kept."
+            },
+            "browser": {
+              "type": ["string", "null"], "default": null,
+              "x-scope": "per-machine", "x-path": "external", "x-env": "CHROME_BIN",
+              "examples": ["/usr/bin/chromium"],
+              "description": "Chromium-family browser executable that prints PDFs. Null or empty probes the usual Chrome, Edge, Brave, Vivaldi and Chromium locations and PATH, then falls back to wkhtmltopdf.",
+              "x-doc": "A named path that is not a file stops the render instead of probing, so a typo never silently selects another browser. scripts/generate_dossier.py, scripts/generate_research_report.py and tools/doctor.py read it."
+            }
+          }
+        }
+      }
+    }
+  }
+}

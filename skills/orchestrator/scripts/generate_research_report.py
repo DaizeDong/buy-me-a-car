@@ -54,7 +54,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from tools.runtime_paths import validate_data_path
 from tools.fixture_recipes.research_report import demo_config
-from skills.orchestrator.scripts.generate_dossier import html_to_pdf, load_config
+from skills.orchestrator.scripts.generate_dossier import html_to_pdf, load_config, render_settings
 
 REQUIRED_TOPICS = ("requirements", "coverage", "alternatives", "listings", "costs", "suitability",
                    "winter", "ownership", "recommendation", "next_actions", "sources")
@@ -460,8 +460,11 @@ def _demo_output(path):
     return result
 
 
-def generate_report(config_path, output, *, mode, to_pdf=None, pdf_timeout=60):
-    """Write validated HTML and optionally a verified PDF, returning their paths."""
+def generate_report(config_path, output, *, mode, to_pdf=None, pdf_timeout=None):
+    """Write validated HTML and optionally a verified PDF, returning their paths.
+
+    pdf_timeout overrides settings /render/pdf_timeout_seconds for this call; None keeps the setting.
+    """
     _choice(mode, ("demo", "live"), "mode")
     config_path = validate_data_path(config_path) if mode == "live" else Path(config_path).expanduser().resolve()
     config = load_config(config_path)
@@ -476,12 +479,12 @@ def generate_report(config_path, output, *, mode, to_pdf=None, pdf_timeout=60):
         raise ValueError("config, evidence, HTML and PDF paths must be different")
     if output_path.suffix.lower() != ".html" or (pdf_path and pdf_path.suffix.lower() != ".pdf"):
         raise ValueError("output extensions must be .html and .pdf")
-    if pdf_path and (isinstance(pdf_timeout, bool) or not 0 < pdf_timeout <= 300):
-        raise ValueError("PDF timeout must be greater than zero and at most 300 seconds")
+    render = render_settings({} if pdf_timeout is None else {"pdf_timeout": pdf_timeout},
+                             live=mode == "live") if pdf_path else None
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(rendered, encoding="utf-8")
     if pdf_path:
-        html_to_pdf(output_path, pdf_path, timeout=pdf_timeout)
+        html_to_pdf(output_path, pdf_path, timeout=render["pdf_timeout_seconds"], browser=render["browser"])
     return {"html": output_path, "pdf": pdf_path}
 
 
@@ -491,10 +494,11 @@ def main(argv=None):
     parser.add_argument("--config", required=True, help="Generated synthetic JSON/YAML or private DATA config")
     parser.add_argument("--output", required=True, help="HTML output, private DATA in live mode")
     parser.add_argument("--to-pdf", help="Optional PDF output, private DATA in live mode")
-    parser.add_argument("--pdf-timeout", type=float, default=60)
+    parser.add_argument("--pdf-timeout", type=float, default=argparse.SUPPRESS,
+                        help="Renderer timeout in seconds for this run (settings /render/pdf_timeout_seconds, default 60)")
     args = parser.parse_args(argv)
     try:
-        outputs = generate_report(args.config, args.output, mode=args.mode, to_pdf=args.to_pdf, pdf_timeout=args.pdf_timeout)
+        outputs = generate_report(args.config, args.output, mode=args.mode, to_pdf=args.to_pdf, pdf_timeout=getattr(args, "pdf_timeout", None))
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"Error: {exc}\n")
     print(f"Buyer research HTML written ({args.mode}): {outputs['html']}")

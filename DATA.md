@@ -14,9 +14,13 @@ runtime records sit under `data/`.
 
    ```sh
    export BUY_ME_A_CAR_CONFIG="<private-companion-root>"
+   python skills/orchestrator/scripts/config_cli.py init --config-dir "<private-companion-root>"
    python tools/runtime_paths.py --write
    python tools/doctor.py --private
    ```
+
+   `init` writes the configuration stamp; settings are optional and described in
+   [CONFIG.md](CONFIG.md).
 
    In PowerShell, use `$env:BUY_ME_A_CAR_CONFIG = "<private-companion-root>"`.
 3. Resolve each record's path before creating it, for example
@@ -62,7 +66,7 @@ purchase records, final reports and their source evidence are never evicted to m
 completed work and its recovery obligations before reclaiming space.
 
 Final buyer reports keep their HTML, PDF, structured input, validation and the unique evidence they
-cite, even when a report was built for a synthetic acceptance case. Fee-source captures at the
-companion root back the state fee citations; retention does not make them current, so check their
+cite, even when a report was built for a synthetic acceptance case. Fee-source captures under
+`data/fee-sources/` back the state fee citations; retention does not make them current, so check their
 age before relying on them. Research-run receipts under `data/research-runs/` are rebuildable;
 `data/eval/` and the other paths the contract marks retired accept no new writes.
