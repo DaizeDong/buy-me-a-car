@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.0.1] - 2026-12-02
+
+### Added
+- PHILOSOPHY.md states what the skill optimizes for, what it will not trade away, and the reason and rejected alternative behind each rule; the orchestrator's rules link to it.
+- DATA.md covers initializing, selecting, switching and pruning the private companion; the README and orchestrator link to it.
+- ROADMAP.md lists committed public work: more verified state OTD profiles, a mailbox adapter with a durable scheduler, structured inventory coverage, and translation and PDF layout review.
+- examples/README.md explains the generated scenarios and how to regenerate and check them.
+
 ## [1.0.0] - 2026-12-01
 
 ### Changed
