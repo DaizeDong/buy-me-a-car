@@ -1,0 +1,26 @@
+{
+  "selected": {
+    "DATA.md": {
+      "why": "users initialize, switch and prune the private companion; retention matters",
+      "watch": ["tools/runtime_paths.py", "tools/storage_retention.py", "tools/storage-retention.schema.json"]
+    },
+    "ROADMAP.md": {
+      "why": "committed public work"
+    },
+    "examples/": {
+      "why": "users need to see scenario inputs and expected checks",
+      "watch": ["tools/make_fixtures.py", "tools/fixture_recipes/"]
+    },
+    "docs/diagrams/": {
+      "why": "the README embeds the purchase workflow drawing",
+      "watch": ["skills/orchestrator/SKILL.md"]
+    }
+  },
+  "pending": {
+    "README_CN.md": {
+      "why": "Chinese-speaking buyers may install and read it",
+      "until": "the owner marks the repo Chinese-facing"
+    }
+  },
+  "declined": {}
+}

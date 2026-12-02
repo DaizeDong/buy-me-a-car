@@ -14,7 +14,7 @@ pass, before any written quote exists. Fifteen narrow helpers under [skills/](sk
 each (OTD math, state fees, CARFAX review, CPO checks, lease versus cash, trade-in, payment, insurance,
 inspection booking, dealer replies, inbox triage, dossiers, close day); each SKILL.md states its own
 triggers. Why it behaves as it does (whole-cost comparison, the private ceiling, traceable evidence,
-authorization before any outward action) is stated in the orchestrator's rules.
+authorization before any outward action) is in [PHILOSOPHY.md](PHILOSOPHY.md).
 
 <p align="center">
   <a href="docs/diagrams/workflow-en.png"><img width="760" src="docs/diagrams/workflow-en.png" alt="Car purchase workflow: requirements, market research and initial report, optional quote and vehicle checks, then the buyer's decision to close, revise or pause."></a>
@@ -54,12 +54,9 @@ export BUY_ME_A_CAR_CONFIG="<private-companion-root>"   # or BUY_ME_A_CAR_DATA_D
 python tools/runtime_paths.py --write
 ```
 
-The first nonempty selector wins (`BUY_ME_A_CAR_DATA_DIR`, then `BUY_ME_A_CAR_CONFIG`, then a sibling
-`buy-me-a-car-config`); a selected path that is missing fails instead of falling back. Clear the
-higher-priority selector before switching companions. Writes must land inside `<companion>/data`;
-reads without a companion report `UNINITIALIZED`. The companion layout is
-[storage.contract.json](storage.contract.json); retention is handled by
-[`tools/storage_retention.py`](tools/storage_retention.py).
+Writes must land inside `<companion>/data`; reads without a companion report `UNINITIALIZED`.
+[DATA.md](DATA.md) covers initialization, selector order and switching, and retention; the companion
+layout is [storage.contract.json](storage.contract.json).
 
 ## Example
 
@@ -69,8 +66,8 @@ A synthetic Maryland dealer calculation with demonstration fees:
 python skills/orchestrator/scripts/otd_calculator.py --state MD --sales 30000 --doc 800 --title 200 --reg 120.50 --forward --json
 ```
 
-[examples/](examples/) holds nine generated, fictional scenarios (`python tools/make_fixtures.py`
-regenerates them); they show expected behavior, not measured outcomes.
+[examples/](examples/README.md) holds nine generated, fictional scenarios; they show expected
+behavior, not measured outcomes.
 
 ## Limits
 
@@ -81,6 +78,13 @@ regenerates them); they show expected behavior, not measured outcomes.
 - The buyer research renderer writes Chinese; dealer proposals have EN, CN and ES layouts; the
   dealer-email renderer writes ASCII English.
 - Mail, scheduling, delivery and booking depend on host integrations and authorization.
+
+## Documentation
+
+- [PHILOSOPHY.md](PHILOSOPHY.md)
+- [DATA.md](DATA.md)
+- [ROADMAP.md](ROADMAP.md)
+- [examples/](examples/README.md)
 
 ## Acknowledgements and Citation
 
