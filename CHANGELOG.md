@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.1.1] - 2026-12-02
+
+### Fixed
+- `tools/doctor.py` reads package versions from installed metadata instead of the deprecated `jsonschema.__version__`.
+- The vendored config loader reads binary secret files losslessly.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
