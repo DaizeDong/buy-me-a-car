@@ -1,5 +1,9 @@
 # buy-me-a-car
 
+<!-- generated:languages -->
+**English** | [简体中文](README_CN.md)
+<!-- /generated:languages -->
+
 Research and close a US car purchase with an agent: requirements, inventory, comparable out-the-door
 costs, dealer replies, document review and close-day checks.
 
@@ -89,11 +93,12 @@ behavior, not measured outcomes.
 
 ## Documentation
 
+<!-- generated:docs -->
 - [CONFIG.md](CONFIG.md)
-- [PHILOSOPHY.md](PHILOSOPHY.md)
 - [DATA.md](DATA.md)
+- [PHILOSOPHY.md](PHILOSOPHY.md)
 - [ROADMAP.md](ROADMAP.md)
-- [examples/](examples/README.md)
+<!-- /generated:docs -->
 
 ## Acknowledgements and Citation
 

@@ -1,5 +1,9 @@
 # buy-me-a-car Design Philosophy
 
+<!-- generated:languages -->
+**English** | [简体中文](PHILOSOPHY_CN.md)
+<!-- /generated:languages -->
+
 buy-me-a-car optimizes for a documented purchase decision: the buyer knows what each candidate
 really costs, which evidence supports that, what is still unknown, and what happens next. A low
 advertised price, a partial quote or a long list of search results is not enough on its own to

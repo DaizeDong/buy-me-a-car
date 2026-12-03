@@ -26,11 +26,10 @@
       ]
     }
   },
-  "pending": {
-    "README_CN.md": {
-      "why": "Chinese-speaking buyers may install and read it",
-      "until": "the owner marks the repo Chinese-facing"
-    }
-  },
-  "declined": {}
+  "pending": {},
+  "declined": {},
+  "creator_language": "zh-CN",
+  "paired": [
+    "PHILOSOPHY.md"
+  ]
 }
