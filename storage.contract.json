@@ -225,19 +225,6 @@
       }
     },
     {
-      "artifact_id": "retired-development-3",
-      "path_pattern": "data/data/**",
-      "purpose": "Completed development, duplicate preview or reproducible intermediate output",
-      "schema": "Producer-specific debug format",
-      "producer": "Development and evaluation tools",
-      "consumer_or_final_deliverable": "Selected final delivery already preserves required conclusions",
-      "rebuild_or_restore": "Restore only needed bytes from the pre-retirement private commit",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "Remove only after completion and dependency release, with final reports explicitly protected. Generated-area admission stops at 2000 files or 128 MiB; it never evicts core data."
-      }
-    },
-    {
       "artifact_id": "retired-development-4",
       "path_pattern": "data/playwright-mcp/**",
       "purpose": "Completed development, duplicate preview or reproducible intermediate output",
