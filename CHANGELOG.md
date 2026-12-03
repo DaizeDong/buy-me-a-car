@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- README_CN.md and PHILOSOPHY_CN.md, full Simplified Chinese copies; README and PHILOSOPHY carry an English and Chinese switcher at the top.
+- `.skill-profile.json` records `creator_language` zh-CN and pairs PHILOSOPHY.md; the README documentation list is generated in both languages.
+
 ## [1.1.1] - 2026-12-02
 
 ### Fixed
