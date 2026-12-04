@@ -27,7 +27,7 @@ the cycle's `captures/` or `outreach/` folder by hand. Unset `BUY_ME_A_CAR_DATA_
 ## First Setup
 
 <!-- generated:config-setup -->
-Discovery: `--config-dir`, then `BUY_ME_A_CAR_CONFIG`, then `BUY_ME_A_CAR_DATA_DIR` when it ends in `data`, then a proven sibling `buy-me-a-car-config`.
+Discovery: `--config-dir`, then `BUY_ME_A_CAR_CONFIG`, then a proven sibling `buy-me-a-car-config`; `BUY_ME_A_CAR_DATA_DIR` is retired and refused.
 
 ```bash
 python skills/orchestrator/scripts/config_cli.py init --config-dir <private-clone>
