@@ -4,7 +4,7 @@
     "FIXTURE: generated synthetic inputs; exact reproduction required.",
     "DATA: all real-run inputs and outputs; physically absent here and versioned in a PRIVATE companion."
   ],
-  "_audited": "2026-12-01: live paths include cycle criteria, inventory, quotes, documents, inbox state, feedback and model evaluation receipts. tools/runtime_paths.py confines writes to the private companion by path; the fleet-guards data_boundary check enforces physical absence at commit time.",
+  "_audited": "2026-12-01: live paths include cycle criteria, inventory, quotes, documents, inbox state, feedback and model evaluation receipts. tools/runtime_paths.py resolves records by layout.json address in the private companion; the fleet-guards data_boundary check enforces physical absence at commit time.",
   "data": [
     "cycles/",
     "inbox/",
@@ -18,7 +18,7 @@
     "runs/",
     "car_buying_*/",
     "dossiers/",
-    "retention.json",
+    "fee-sources/",
     "research-runs/"
   ],
   "data_sealed": [
@@ -32,7 +32,6 @@
     "*_dossier.pdf"
   ],
   "fixture": [
-    "retention.json.example",
     "settings.json.example",
     "examples/01_used_outback_ct_cash.md",
     "examples/02_new_rav4_hybrid_pa_financing.md",
@@ -52,5 +51,5 @@
     "docs/diagrams/*"
   ],
   "_readme_diagrams": "TOOL: docs/diagrams/ contains a generic workflow drawing and its rendered PNG; no buyer records or live purchase evidence.",
-  "_data_home": "tools/runtime_paths.py delegates discovery to the installed fleet_guards.runtime companion resolver and checks destinations by path only; PRIVATE publication is enforced at commit time by the fleet-guards checks the .githooks shims run. Set BUY_ME_A_CAR_CONFIG to an initialized private companion; no repository or unversioned fallback."
+  "_data_home": "tools/runtime_paths.py resolves records through the installed fleet_guards.runtime layout (layout.json addresses); PRIVATE publication is enforced at commit time by the fleet-guards checks the .githooks shims run. Set BUY_ME_A_CAR_CONFIG to an initialized private companion; no repository or unversioned fallback."
 }

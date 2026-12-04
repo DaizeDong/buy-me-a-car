@@ -1,6 +1,6 @@
 # Private buyer criteria
 
-Copy this blank template into `cycles/<cycle-id>/criteria.md` under the private DATA directory before entering buyer information.
+Copy this blank template to the `cycle-criteria` address (`python tools/runtime_paths.py cycle-criteria cycle=<cycle-id> revision=r1 --write`) before entering buyer information; a material change starts the next revision.
 
 | Field | Value |
 |---|---|

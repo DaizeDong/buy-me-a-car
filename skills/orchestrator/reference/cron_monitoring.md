@@ -12,8 +12,8 @@ credentials access, last-run result and restart behavior checked on that host.
 
 ## Persisted state
 
-`inbox/state.json` is relative to the PRIVATE companion data directory returned by
-`tools/runtime_paths.py`. The ledger records the provider's stable account ID,
+The ledger is the `inbox-ledger` address of `layout.json` in the PRIVATE companion
+(`tools/runtime_paths.py inbox-ledger`); its lock is machine-local. The ledger records the provider's stable account ID,
 cursor, immutable message IDs/payload hashes, triage status, operation IDs, draft
 status and provider receipts. All writes use an OS lock and atomic replacement.
 An unresolved private location is a hard write failure; no public repository

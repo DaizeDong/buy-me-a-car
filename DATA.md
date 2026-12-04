@@ -1,16 +1,51 @@
 # Private Purchase Data
 
-Real criteria, captures, quotes, inbox state, reports, feedback and research-run receipts live only
-in a separate PRIVATE companion Git repository, never in this one. The companion layout, with each
-artifact's producer, consumer, schema, recovery method and retention class, is
-[storage.contract.json](storage.contract.json); its paths are relative to the companion root, and
-runtime records sit under `data/`.
+Real criteria, captures, quotes, inbox state, reports and feedback live only in a separate PRIVATE
+companion Git repository, never in this one. [layout.json](layout.json) is the only definition of
+what may live there: one tree, a description on every node, and code that asks for a node's address
+instead of building paths.
+
+## Layout
+
+<!-- generated:layout -->
+Generated from `layout.json`. Code asks for an address; the tree decides the path.
+
+- `config/`: owner-written settings, never written by the skill
+  - `settings.json` `settings`: Owner choices that hold across purchases, such as how PDFs are printed; overrides only, never copies of defaults (validated by `config.schema.json` document `settings`).
+- `data/`: everything else the skill keeps
+  - `cycles/{cycle}/` `cycles`: One folder per purchase, from requirements to close; kept after the purchase completes or is abandoned (protected).
+    - `criteria/{revision}.md` `cycle-criteria`: Purchase criteria, one revision per material change (location, vehicle, payment, trade, budget, timeline or seller type); older revisions stay with their status.
+    - `captures/` `cycle-captures`: Listings, pages, quotes, messages and documents exactly as captured, each with its source URL, observation date and hash.
+    - `outreach/` `cycle-outreach`: Outreach tracker, negotiation prep, prepared drafts, and the authorization and provider receipt of every outward action (message, lead form, booking, deposit, purchase).
+    - `feedback/{event}.md` `cycle-feedback`: One event per close, abort, material pivot or rule violation: phase, expected and observed behavior, source artifact and impact.
+  - `dossiers/` `dossiers`: Delivered reports, one self-contained folder each (buyer research or dealer proposal): structured input, comparison, HTML, PDF, the evidence it cites and its validation (protected).
+  - `inbox/` `inbox`: group.
+    - `ledger.json` `inbox-ledger`: Mailbox ledger: stable account ID, cursor, every imported message and each draft operation with its state and receipt.
+    - `exchange/` `inbox-exchange`: Provider pages handed in for import and draft operations handed out for export.
+  - `fee-sources/` `fee-sources`: Official tax and fee sources captured for the shipped state fee data, with provenance; their age is checked before they are relied on.
+- local, `%LOCALAPPDATA%/skill-local/buy-me-a-car-<id8>/`: losable caches, logs and scratch
+  - `inbox-ledger.lock` `inbox-lock`: Lock held while the inbox ledger is updated; safe to delete when no session runs.
+  - `browser/` `browser`: Browser profiles and automation output for captures; recreated per session, never evidence.
+  - `scratch/` `scratch`: Downloads and intermediate render files; never evidence.
+
+Skeleton: `.companion`, `.skill-config.json`, `README.md`, `.gitignore`.
+<!-- /generated:layout -->
+
+Each purchase is one cycle: its criteria revisions, the captures that back every claim, the outreach
+record of every outward action with its authorization and receipt, and the feedback events. A report
+that is delivered becomes one self-contained folder under `dossiers`, holding its structured input,
+HTML, PDF, the evidence it cites and its validation, so it can be audited and rebuilt on its own.
+Cycles and dossiers are protected: storage retirement never selects them, including after the
+purchase completes.
+
+Fee-source captures back the shipped state fee data. Keeping them does not make them current; check
+their age before relying on them.
 
 ## Initialize
 
-1. Create a PRIVATE remote first, then clone it outside this worktree and create its `data`
-   directory. Never put real records in it before the remote is private.
-2. Point one selector at it and check the destination without writing a record:
+1. Create a PRIVATE remote first, then clone it outside this worktree. Never put real records in it
+   before the remote is private.
+2. Point the selector at it and check the destination without writing a record:
 
    ```sh
    export BUY_ME_A_CAR_CONFIG="<private-companion-root>"
@@ -20,53 +55,37 @@ runtime records sit under `data/`.
    ```
 
    `init` writes the configuration stamp; settings are optional and described in
-   [CONFIG.md](CONFIG.md).
-
-   In PowerShell, use `$env:BUY_ME_A_CAR_CONFIG = "<private-companion-root>"`.
-3. Resolve each record's path before creating it, for example
-   `python tools/runtime_paths.py cycles/<cycle-id>/criteria.md --write`. The path is relative to
-   the companion's `data` directory. Run browser and scraping captures from the private cycle
-   directory too.
+   [CONFIG.md](CONFIG.md). In PowerShell, use `$env:BUY_ME_A_CAR_CONFIG = "<private-companion-root>"`.
+3. Resolve each record by address before creating it, for example
+   `python tools/runtime_paths.py cycle-criteria cycle=<cycle-id> revision=r1 --write`, or
+   `python tools/runtime_paths.py cycle-captures cycle=<cycle-id> --sub <file> --write` inside a
+   tree node. The command prints the path and creates its folder.
 
 ## Selection and Switching
 
 The first nonempty selector wins:
 
-1. `BUY_ME_A_CAR_DATA_DIR`: the companion's `data` child exactly.
-2. `BUY_ME_A_CAR_CONFIG`: the companion root.
-3. A sibling `buy-me-a-car-config` found by the installed `fleet_guards` resolver.
+1. `BUY_ME_A_CAR_CONFIG`: the companion root.
+2. A sibling `buy-me-a-car-config` found by the installed `fleet_guards` resolver.
 
 A selected path that is missing fails; resolution never drops to a lower-priority location or to
-this repository. To switch companions, clear the higher-priority selector first
-(`unset BUY_ME_A_CAR_DATA_DIR`, or `Remove-Item Env:BUY_ME_A_CAR_DATA_DIR` in PowerShell), set the
-new one, and rerun the two checks above.
+this repository. `BUY_ME_A_CAR_DATA_DIR` is retired and refused with a rename instruction. To switch
+companions, set `BUY_ME_A_CAR_CONFIG` to the new root and rerun the two checks above.
 
 ## Reads Degrade, Writes Fail
 
 A read without a companion reports `UNINITIALIZED` and exits cleanly. A write without one raises an
-error with the setup steps. Writes are checked by path only: the destination must stay inside
-`<companion>/data`, outside this source tree, with no traversal, escaping links, `.git` components
-or nested repositories. The runtime does not query repository visibility; keeping the companion
-PRIVATE is enforced at commit time by the fleet-guards checks this repository's `.githooks` run.
+error with the setup steps. A path handed to a script (`--config`, `--output`, `--input`) is checked
+against the layout: it must fall inside a node the skill writes, so a record outside the declared
+places, a link that escapes the companion, or an owner-written file is refused. The runtime does not
+query repository visibility; keeping the companion PRIVATE is enforced at commit time by the
+fleet-guards checks this repository's `.githooks` run.
 
-## Retention
+Machine-local files (the inbox ledger lock, browser profiles and scratch) live under
+`%LOCALAPPDATA%/skill-local/`, outside the companion, and are safe to lose.
 
-The register is `data/retention.json`, one current document following
-[tools/storage-retention.schema.json](tools/storage-retention.schema.json), with DATA-relative
-paths. List active runs, rollback dependencies and selected final evidence under `protected_paths`;
-a retirement entry needs completed work, released dependencies and a concrete reason. Stop writers,
-preview with `python -m tools.storage_retention`, then apply the reviewed plan with `--apply`.
+## Retiring Old Files
 
-The tool refuses unknown paths, links, core artifacts and changed plans, never rewrites event logs,
-and never prints payloads. Restore retired bytes from the entry's `source_commit` in the companion
-history; keep that commit reachable.
-
-Generated-area admission refuses further writes once usage reaches 2,000 files or 128 MiB. Core
-purchase records, final reports and their source evidence are never evicted to make room; review
-completed work and its recovery obligations before reclaiming space.
-
-Final buyer reports keep their HTML, PDF, structured input, validation and the unique evidence they
-cite, even when a report was built for a synthetic acceptance case. Fee-source captures under
-`data/fee-sources/` back the state fee citations; retention does not make them current, so check their
-age before relying on them. Research-run receipts under `data/research-runs/` are rebuildable;
-`data/eval/` and the other paths the contract marks retired accept no new writes.
+Retirement of inactive companion files goes through skill-smith's reviewed storage tool, which never
+selects config, protected or machine-local nodes. Restore anything retired from the companion's Git
+history.

@@ -9,16 +9,10 @@
     "settings": {"$ref": "#/$defs/settings"}
   },
   "x-config": {
-    "schema_version": 1,
+    "schema_version": 2,
     "skill": "buy-me-a-car",
     "discovery": {"env": "BUY_ME_A_CAR_CONFIG", "sibling": "buy-me-a-car-config"},
-    "documents": {"settings": {"artifact": "config-settings"}},
-    "env": {
-      "BUY_ME_A_CAR_DATA_DIR": {
-        "type": "string",
-        "description": "Selects the companion's data directory directly; it must be the data child of a private companion. BUY_ME_A_CAR_CONFIG is the usual selector."
-      }
-    },
+    "documents": {"settings": {"node": "settings"}},
     "commands": {"cli": "skills/orchestrator/scripts/config_cli.py"}
   },
   "$defs": {

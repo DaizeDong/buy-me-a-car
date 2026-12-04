@@ -11,7 +11,7 @@ costs, dealer replies, document review and close-day checks.
 [![Claude Code: Skill](https://img.shields.io/badge/Claude%20Code-Skill-D97757)](https://docs.claude.com/en/docs/claude-code/skills)
 [![Version: v1.2.0](https://img.shields.io/badge/Version-v1.2.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Config Schema: v1](https://img.shields.io/badge/Config%20Schema-v1-informational)](CONFIG.md)
+[![Config Schema: v2](https://img.shields.io/badge/Config%20Schema-v2-informational)](CONFIG.md)
 [![Built with: skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet)](https://github.com/DaizeDong/skill-smith)
 <!-- /generated:badges -->
 
@@ -59,16 +59,16 @@ Real criteria, captures, quotes, inbox state, reports and feedback live only in 
 Git repository, never in this one. Point one selector at it, then check the destination:
 
 ```sh
-export BUY_ME_A_CAR_CONFIG="<private-companion-root>"   # or BUY_ME_A_CAR_DATA_DIR=<companion>/data
+export BUY_ME_A_CAR_CONFIG="<private-companion-root>"
 python tools/runtime_paths.py --write
 ```
 
 Initialize a new companion once with
 `python skills/orchestrator/scripts/config_cli.py init --config-dir "<private-companion-root>"`.
-Writes must land inside `<companion>/data`; reads without a companion report `UNINITIALIZED`.
+Writes must land in a place the companion layout declares; reads without a companion report `UNINITIALIZED`.
 Settings (PDF browser and timeout) all have defaults; [CONFIG.md](CONFIG.md) lists them.
-[DATA.md](DATA.md) covers initialization, selector order and switching, and retention; the companion
-layout is [storage.contract.json](storage.contract.json).
+[DATA.md](DATA.md) covers initialization, selector order and switching; the companion layout is
+[layout.json](layout.json), one tree with a description on every node.
 
 ## Example
 

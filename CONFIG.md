@@ -6,7 +6,7 @@ To upgrade a companion after a release, run `python skills/orchestrator/scripts/
 
 Configuration here is only what holds across purchases: how PDFs are printed. Everything about one
 purchase (criteria, captures, quotes, report inputs) is DATA in the companion's `data/` tree, laid
-out in [storage.contract.json](storage.contract.json) and described in [DATA.md](DATA.md). A fresh
+out in [layout.json](layout.json) and described in [DATA.md](DATA.md). A fresh
 companion needs no value: every field has a default, so `init` and `doctor` are the whole setup.
 
 Upgrading a companion written before schema 1 (releases up to v1.0.1) is one reviewed migration.
@@ -15,6 +15,14 @@ Stop any session that writes to the companion, commit or discard its pending cha
 captures from `.firecrawl/` at the companion root to `data/fee-sources/`, joins a nested
 `data/data/eval/` into `data/eval/` (rewriting matching retention entries), and writes the stamp.
 A move whose target already exists stops the apply; nothing is merged.
+
+Schema 2 (release v1.3.0) adopts `layout.json`. The migration writes the generated `.gitignore`
+and `.companion`, renames an inbox ledger from `data/inbox/state.json` to `data/inbox/ledger.json`,
+and deletes `data/retention.json` and the old ledger lock: protection is now an attribute of the
+`cycles` and `dossiers` nodes, and the lock is machine-local. Files from older free-form cycles
+that no node owns are listed as unowned in the companion README and never deleted; move them into
+the cycle's `captures/` or `outreach/` folder by hand. Unset `BUY_ME_A_CAR_DATA_DIR`; only
+`BUY_ME_A_CAR_CONFIG` selects the companion.
 
 ## First Setup
 
@@ -64,13 +72,12 @@ No secrets are declared.
 ## Environment
 
 <!-- generated:config-env -->
-| Variable | Type | Description |
-|---|---|---|
-| `BUY_ME_A_CAR_DATA_DIR` | string | Selects the companion's data directory directly; it must be the data child of a private companion. BUY_ME_A_CAR_CONFIG is the usual selector. |
+No runtime variables beyond the field overrides above.
 <!-- /generated:config-env -->
 
 ## Versions
 
 <!-- generated:config-versions -->
 - Schema 1 (transform): Adopt config.schema.json; PDF settings come from settings /render, fee-source captures move from .firecrawl/ to data/fee-sources/, and the nested data/data/eval joins data/eval.
+- Schema 2 (layout): Adopt layout.json: the companion follows one tree with a description on every node (cycles, dossiers, inbox, fee sources); the retention register is dropped because protection is now a node attribute, and the inbox ledger lock moves to the machine-local root.
 <!-- /generated:config-versions -->

@@ -26,10 +26,9 @@ def _value(schema, node):
 
 def build() -> dict[str, bytes]:
     schema = json.loads((ROOT / "config.schema.json").read_text(encoding="utf-8"))
-    rows = {a["artifact_id"]: a["path_pattern"]
-            for a in json.loads((ROOT / "storage.contract.json").read_text(encoding="utf-8"))["artifacts"]}
+    nodes = json.loads((ROOT / "layout.json").read_text(encoding="utf-8"))["companion"]["config"]["nodes"]
     out = {}
     for doc, spec in schema["x-config"]["documents"].items():
-        name = rows[spec["artifact"]].rsplit("/", 1)[-1] + ".example"
+        name = nodes[spec["node"]]["path"].rsplit("/", 1)[-1] + ".example"
         out[name] = (json.dumps(_value(schema, schema["properties"][doc]), indent=2) + "\n").encode("utf-8")
     return out

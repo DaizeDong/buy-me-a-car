@@ -1,0 +1,101 @@
+{
+  "layout_version": 2,
+  "skill": "buy-me-a-car",
+  "companion": {
+    "config": {
+      "nodes": {
+        "settings": {
+          "path": "settings.json",
+          "format": "json",
+          "description": "Owner choices that hold across purchases, such as how PDFs are printed; overrides only, never copies of defaults."
+        }
+      }
+    },
+    "secrets": {"nodes": {}},
+    "data": {
+      "nodes": {
+        "cycles": {
+          "path": "cycles",
+          "each": "{cycle}",
+          "params": {"cycle": "[a-z0-9][a-z0-9-]*"},
+          "protect": true,
+          "description": "One folder per purchase, from requirements to close; kept after the purchase completes or is abandoned.",
+          "nodes": {
+            "cycle-criteria": {
+              "path": "criteria",
+              "entry": "{revision}.md",
+              "params": {"revision": "r[0-9]+"},
+              "format": "md",
+              "description": "Purchase criteria, one revision per material change (location, vehicle, payment, trade, budget, timeline or seller type); older revisions stay with their status."
+            },
+            "cycle-captures": {
+              "path": "captures",
+              "type": "tree",
+              "description": "Listings, pages, quotes, messages and documents exactly as captured, each with its source URL, observation date and hash."
+            },
+            "cycle-outreach": {
+              "path": "outreach",
+              "type": "tree",
+              "description": "Outreach tracker, negotiation prep, prepared drafts, and the authorization and provider receipt of every outward action (message, lead form, booking, deposit, purchase)."
+            },
+            "cycle-feedback": {
+              "path": "feedback",
+              "entry": "{event}.md",
+              "params": {"event": "[a-z0-9][a-z0-9-]*"},
+              "format": "md",
+              "description": "One event per close, abort, material pivot or rule violation: phase, expected and observed behavior, source artifact and impact."
+            }
+          }
+        },
+        "dossiers": {
+          "path": "dossiers",
+          "type": "tree",
+          "protect": true,
+          "description": "Delivered reports, one self-contained folder each (buyer research or dealer proposal): structured input, comparison, HTML, PDF, the evidence it cites and its validation."
+        },
+        "inbox": {
+          "path": "inbox",
+          "nodes": {
+            "inbox-ledger": {
+              "path": "ledger.json",
+              "format": "json",
+              "schema": "skills/orchestrator/scripts/inbox_state.py ledger, schema_version 1",
+              "description": "Mailbox ledger: stable account ID, cursor, every imported message and each draft operation with its state and receipt."
+            },
+            "inbox-exchange": {
+              "path": "exchange",
+              "type": "tree",
+              "description": "Provider pages handed in for import and draft operations handed out for export."
+            }
+          }
+        },
+        "fee-sources": {
+          "path": "fee-sources",
+          "type": "tree",
+          "description": "Official tax and fee sources captured for the shipped state fee data, with provenance; their age is checked before they are relied on."
+        }
+      }
+    },
+    "optional": []
+  },
+  "branches": {},
+  "local": {
+    "nodes": {
+      "inbox-lock": {
+        "path": "inbox-ledger.lock",
+        "format": "binary",
+        "description": "Lock held while the inbox ledger is updated; safe to delete when no session runs."
+      },
+      "browser": {
+        "path": "browser",
+        "type": "tree",
+        "description": "Browser profiles and automation output for captures; recreated per session, never evidence."
+      },
+      "scratch": {
+        "path": "scratch",
+        "type": "tree",
+        "description": "Downloads and intermediate render files; never evidence."
+      }
+    }
+  }
+}

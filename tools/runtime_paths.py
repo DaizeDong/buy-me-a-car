@@ -1,8 +1,13 @@
-"""Resolve real purchase output through the installed fleet_guards resolver, by path checks only.
+"""Resolve real purchase records by layout address through the installed fleet_guards resolver.
 
-No in-repository fallback is permitted. The runtime runs no git or gh subprocess
-and does not query repository visibility; PRIVATE publication of the companion is
-enforced at commit time by the .githooks shims.
+layout.json is the only definition of where records live: code names an address and the tree
+decides the path. There is no in-repository fallback. The runtime runs no git or gh subprocess and
+does not query repository visibility; PRIVATE publication of the companion is enforced at commit
+time by the .githooks shims.
+
+    python tools/runtime_paths.py                                   # companion status
+    python tools/runtime_paths.py cycle-criteria cycle=<id> revision=r1 --write
+    python tools/runtime_paths.py cycle-captures cycle=<id> --sub listings/vdp-1.html --write
 """
 from __future__ import annotations
 
@@ -14,10 +19,23 @@ import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL = 'buy-me-a-car'
+INSTALL = 'fleet_guards is not installed. Run: pip install -e "$(git config --get fleet.guards)"'
 
 
 class DataBoundaryError(RuntimeError):
-    """A real output destination is not inside the private companion."""
+    """A real record destination is not a place layout.json declares in the private companion."""
+
+
+def _layout():
+    try:
+        from fleet_guards.runtime import layout, layout_module
+    except ImportError as exc:
+        raise ImportError(INSTALL) from exc
+    errors = (layout_module().LayoutError, layout_module().BranchError, OSError)
+    try:
+        return layout(source_root=REPO_ROOT), errors
+    except errors as exc:
+        raise DataBoundaryError(str(exc)) from exc
 
 
 def _inside(path: Path, root: Path) -> bool:
@@ -28,39 +46,33 @@ def _inside(path: Path, root: Path) -> bool:
         return False
 
 
-def _guard_data_dir() -> Path | None:
+def companion_root(*, required: bool = False) -> Path | None:
+    """The PRIVATE companion root, or None when uninitialized and not required."""
+    lay, errors = _layout()
     try:
-        from fleet_guards.runtime import companion_resolver
-    except ImportError as exc:
-        raise ImportError('fleet_guards is not installed. Run: pip install -e "$(git config --get fleet.guards)"') from exc
-    try:
-        result = companion_resolver(source_root=REPO_ROOT).resolve_data_dir(SKILL)
-    except (RuntimeError, OSError, ValueError) as exc:
-        raise DataBoundaryError('The shared guard could not resolve the companion. Check BUY_ME_A_CAR_CONFIG and its origin.') from exc
-    return Path(result).resolve() if result is not None else None
-
-
-def _companion_root(directory: Path) -> Path:
-    """The companion root that holds a DATA directory: separate from this source tree."""
-    root = directory.parent if directory.name == 'data' else directory
+        root = lay.companion_root(required=required)
+    except errors as exc:
+        raise DataBoundaryError(f'{exc}. Clone a PRIVATE {SKILL}-config companion and set BUY_ME_A_CAR_CONFIG.') from exc
+    if root is None:
+        return None
+    root = Path(root).resolve()
     if _inside(root, REPO_ROOT) or _inside(REPO_ROOT, root):
         raise DataBoundaryError('DATA requires a separate PRIVATE companion.')
     return root
 
 
-def resolve_data_dir(*, required: bool = False) -> Path | None:
-    candidate = _guard_data_dir()
-    if candidate is None:
-        if required:
-            raise DataBoundaryError('Uninitialized: clone a PRIVATE buy-me-a-car-config companion, create its data directory, and set BUY_ME_A_CAR_CONFIG.')
+def node_path(address: str, *, write: bool = False, sub: str | None = None, **params) -> Path | None:
+    """The path of a layout address. Reads return None without a companion; writes require one,
+    refuse owner-written nodes and create the parent directory."""
+    lay, errors = _layout()
+    if companion_root(required=write) is None:
         return None
-    candidate = candidate.resolve()
-    if candidate.name != 'data':
-        if os.environ.get('BUY_ME_A_CAR_DATA_DIR'):
-            raise DataBoundaryError('BUY_ME_A_CAR_DATA_DIR must select the companion data child.')
-        candidate = candidate / 'data'
-    _companion_root(candidate)
-    return candidate
+    try:
+        if write:
+            return lay.write_path(address, sub=sub, **params)
+        return lay.path(address, sub=sub, **params)
+    except errors as exc:
+        raise DataBoundaryError(str(exc)) from exc
 
 
 def _relative_path(value: str | Path) -> Path:
@@ -75,36 +87,28 @@ def _relative_path(value: str | Path) -> Path:
     return Path(*parts)
 
 
-def _checked_target(base: Path, relative: Path, *, for_write: bool, directory=False) -> Path:
-    lexical = base / relative
-    target = lexical.resolve()
-    if not _inside(target, base):
-        raise DataBoundaryError('DATA path escapes the private directory through a link or traversal.')
-    node = base
-    for part in relative.parts:
-        node = node / part
-        if os.path.lexists(node / '.git'):
-            raise DataBoundaryError('DATA path enters a nested repository.')
-    if for_write:
-        if directory and target.is_file():
-            raise DataBoundaryError('DATA directory destination is a file.')
-        if not directory and target.is_dir():
-            raise DataBoundaryError('DATA file destination is a directory.')
-        from tools.storage_retention import enforce_capacity
-        enforce_capacity(base, relative.as_posix())
-        target.parent.mkdir(parents=True, exist_ok=True)
-        # Recheck after directory creation before returning to a writer.
-        if not _inside(lexical.resolve(), base):
-            raise DataBoundaryError('DATA parent changed while resolving output.')
-    return target
+def _owned(target: Path, *, for_write: bool) -> Path:
+    """Route a concrete path through the node that owns it; an undeclared place is refused."""
+    lay, errors = _layout()
+    found = lay.owner(target)
+    if found is None:
+        raise DataBoundaryError('Not a place layout.json declares; resolve records by address (see DATA.md).')
+    address, params, rest = found
+    try:
+        if for_write:
+            return lay.write_path(address, sub=rest, **params)
+        return lay.path(address, sub=rest, **params)
+    except errors as exc:
+        raise DataBoundaryError(str(exc)) from exc
 
 
-def data_path(relative: str | Path, *, for_write: bool = False, directory=False) -> Path | None:
+def data_path(relative: str | Path, *, for_write: bool = False) -> Path | None:
+    """A path relative to the companion's data/ directory, checked against layout.json."""
     relative = _relative_path(relative)
-    base = resolve_data_dir(required=for_write)
-    if base is None:
+    root = companion_root(required=for_write)
+    if root is None:
         return None
-    return _checked_target(base, relative, for_write=for_write, directory=directory)
+    return _owned(root / 'data' / relative, for_write=for_write)
 
 
 def _expand_windows_short_path(path: Path) -> Path:
@@ -130,33 +134,49 @@ def _expand_windows_short_path(path: Path) -> Path:
         candidate = candidate.parent
 
 
-def validate_data_path(path: str | Path, *, for_write: bool = False, directory=False) -> Path:
-    base = resolve_data_dir(required=True)
+def validate_data_path(path: str | Path, *, for_write: bool = False) -> Path:
+    """An absolute companion path or a data-relative one, checked against layout.json."""
     supplied = Path(path).expanduser()
-    if supplied.is_absolute():
-        # Check original components before alias expansion can normalize spelling.
-        _relative_path(Path(*supplied.parts[1:]))
-        try:
-            relative = _expand_windows_short_path(supplied).relative_to(base)
-        except ValueError as exc:
-            raise DataBoundaryError('Live input/output must be inside the private DATA directory.') from exc
-    else:
-        relative = supplied
-    return _checked_target(base, _relative_path(relative), for_write=for_write, directory=directory)
+    if not supplied.is_absolute():
+        return data_path(supplied, for_write=True) if for_write else _require(data_path(supplied))
+    _relative_path(Path(*supplied.parts[1:]))
+    base = companion_root(required=True) / 'data'
+    try:
+        relative = _expand_windows_short_path(supplied).relative_to(base)
+    except ValueError as exc:
+        raise DataBoundaryError('Live input/output must be inside the private companion data directory.') from exc
+    return _owned(base / _relative_path(relative), for_write=for_write)
+
+
+def _require(path):
+    if path is None:
+        raise DataBoundaryError('Uninitialized: set BUY_ME_A_CAR_CONFIG to a PRIVATE buy-me-a-car-config companion.')
+    return path
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('relative', nargs='?')
-    parser.add_argument('--write', action='store_true', help='Require initialization and create validated output parents')
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('address', nargs='?', help='layout.json node address, such as cycle-criteria')
+    parser.add_argument('params', nargs='*', help='name=value for each parameter of the address')
+    parser.add_argument('--sub', help='relative path inside a tree node')
+    parser.add_argument('--write', action='store_true', help='require the companion and create the parent directory')
     args = parser.parse_args(argv)
     try:
-        base = resolve_data_dir(required=args.write)
-        if base is None:
+        root = companion_root(required=args.write)
+        if root is None:
             print('UNINITIALIZED: no private purchase data; initialize a private companion before writing.')
             return 0
-        print(f'PRIVATE companion: {_companion_root(base)}', file=sys.stderr)
-        print(data_path(args.relative, for_write=args.write) if args.relative else base)
+        print(f'PRIVATE companion: {root}', file=sys.stderr)
+        if not args.address:
+            print(root)
+            return 0
+        params = {}
+        for pair in args.params:
+            name, sep, value = pair.partition('=')
+            if not sep:
+                raise DataBoundaryError(f'parameter {pair!r} is not name=value')
+            params[name] = value
+        print(node_path(args.address, write=args.write, sub=args.sub, **params))
         return 0
     except DataBoundaryError as exc:
         print(f'DATA boundary error: {exc}', file=sys.stderr)

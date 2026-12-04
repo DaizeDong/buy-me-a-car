@@ -105,9 +105,9 @@ def diagnose(target=None, *, check_private=False):
     checks.append(_check("skill_registration", registration, detail, required=True))
     checks.append(_check("browser", *_browser()))
     if check_private:
-        from tools.runtime_paths import DataBoundaryError, resolve_data_dir
+        from tools.runtime_paths import DataBoundaryError, companion_root
         try:
-            private = resolve_data_dir(required=False)
+            private = companion_root(required=False)
             checks.append(_check("private_data", "pass" if private else "uninitialized",
                                  "Private companion located; no data written." if private else
                                  "Initialize a private companion before live writes.", required=True))

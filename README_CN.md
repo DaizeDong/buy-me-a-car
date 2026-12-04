@@ -10,7 +10,7 @@
 [![Claude Code: Skill](https://img.shields.io/badge/Claude%20Code-Skill-D97757)](https://docs.claude.com/en/docs/claude-code/skills)
 [![Version: v1.2.0](https://img.shields.io/badge/Version-v1.2.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Config Schema: v1](https://img.shields.io/badge/Config%20Schema-v1-informational)](CONFIG.md)
+[![Config Schema: v2](https://img.shields.io/badge/Config%20Schema-v2-informational)](CONFIG.md)
 [![Built with: skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet)](https://github.com/DaizeDong/skill-smith)
 <!-- /generated:badges -->
 
@@ -48,13 +48,13 @@ Claude 插件宿主也可以直接通过 `.claude-plugin/plugin.json` 加载这�
 真实的购车条件、页面抓取、报价、收件箱状态、报告和反馈只放在一个私有（PRIVATE）的伴生 Git 仓库里，绝不进这个仓库。先用一个选择变量指向它，再确认写入位置：
 
 ```sh
-export BUY_ME_A_CAR_CONFIG="<private-companion-root>"   # 或 BUY_ME_A_CAR_DATA_DIR=<companion>/data
+export BUY_ME_A_CAR_CONFIG="<private-companion-root>"
 python tools/runtime_paths.py --write
 ```
 
 新伴生仓先初始化一次：
 `python skills/orchestrator/scripts/config_cli.py init --config-dir "<private-companion-root>"`。
-写入必须落在 `<companion>/data` 里面；没有伴生仓时，读取会报 `UNINITIALIZED`。设置项（PDF 用的浏览器和超时）都有默认值，见 [CONFIG.md](CONFIG.md)。初始化、选择变量的优先顺序、切换伴生仓和保留策略见 [DATA.md](DATA.md)，伴生仓的目录结构见 [storage.contract.json](storage.contract.json)。
+写入必须落在伴生仓布局声明过的位置；没有伴生仓时，读取会报 `UNINITIALIZED`。设置项（PDF 用的浏览器和超时）都有默认值，见 [CONFIG.md](CONFIG.md)。初始化、选择变量的优先顺序和切换伴生仓见 [DATA.md](DATA.md)，伴生仓的目录结构见 [layout.json](layout.json)：一棵树，每个节点都带说明。
 
 ## 示例
 

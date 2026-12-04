@@ -24,7 +24,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from email_policy import render_draft, validate_draft
-from tools.runtime_paths import DataBoundaryError, data_path, validate_data_path
+from tools.runtime_paths import DataBoundaryError, data_path, node_path
 
 
 class StateError(ValueError):
@@ -59,14 +59,9 @@ def _id(value) -> str:
     return value
 
 
-def _authorize_file(path):
-    return validate_data_path(path, for_write=True)
-
-
 @contextmanager
 def _locked(path: Path):
     # OS locks are released if the process dies; a stale lock file is harmless.
-    path = _authorize_file(path)
     with path.open("a+b") as handle:
         handle.seek(0, os.SEEK_END)
         if handle.tell() == 0:
@@ -93,10 +88,9 @@ def _locked(path: Path):
 
 
 def atomic_write(path: Path, value: dict) -> None:
-    """Replace one complete JSON state; fsync data before committing the name."""
+    """Replace one complete JSON state at a path layout.json resolved; fsync data before committing the name."""
     payload = (_json(value) + "\n").encode("utf-8")
-    path = _authorize_file(path)
-    temporary = _authorize_file(path.with_name(f".{path.name}.{uuid.uuid4().hex}"))
+    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}")
     descriptor = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:
         with os.fdopen(descriptor, "wb") as handle:
@@ -104,7 +98,6 @@ def atomic_write(path: Path, value: dict) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         for attempt in range(6):
-            _authorize_file(path)
             try:
                 os.replace(temporary, path)
                 break
@@ -126,15 +119,14 @@ def atomic_write(path: Path, value: dict) -> None:
 
 
 class InboxState:
-    def __init__(self, account_id: str, relative: str = "inbox/state.json"):
+    def __init__(self, account_id: str):
         self.account_id = _id(account_id)
-        self.relative = relative
 
     @contextmanager
     def _transaction(self):
         # Resolve on every operation so a changed junction/config is rechecked.
-        path = data_path(self.relative, for_write=True)
-        lock = data_path(self.relative + ".lock", for_write=True)
+        path = node_path("inbox-ledger", write=True)
+        lock = node_path("inbox-lock", write=True)
         with _locked(lock):
             if path.exists():
                 state = json.loads(path.read_text(encoding="utf-8"))
@@ -152,7 +144,7 @@ class InboxState:
                 atomic_write(path, state)
 
     def snapshot(self) -> dict:
-        path = data_path(self.relative)
+        path = node_path("inbox-ledger")
         if path is None or not path.exists():
             return {"schema_version": 1, "account_id": self.account_id, "revision": 0,
                     "cursor": None, "messages": {}, "operations": {}, "initialized": False}
@@ -291,12 +283,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["import", "status", "triage", "prepare", "export", "receipt"])
     parser.add_argument("--account-id", required=True, help="provider's stable account ID")
-    parser.add_argument("--state", default="inbox/state.json", help="private data-relative ledger")
     parser.add_argument("--input", help="private data-relative JSON payload")
     parser.add_argument("--output", help="private data-relative operation export (required for export)")
     args = parser.parse_args()
     try:
-        store = InboxState(args.account_id, args.state)
+        store = InboxState(args.account_id)
         payload = None
         if args.input:
             path = data_path(args.input)
@@ -322,8 +313,7 @@ def main() -> int:
             if not args.output:
                 raise StateError("private_output_required")
             output = data_path(args.output, for_write=True)
-            if output.exists() or output in {
-                    data_path(args.state, for_write=True), data_path(args.state + ".lock", for_write=True)}:
+            if output.exists() or output == node_path("inbox-ledger"):
                 raise StateError("export_output_must_be_new_and_separate")
             operation = store.export_operation(payload["operation_id"])
             atomic_write(output, operation)

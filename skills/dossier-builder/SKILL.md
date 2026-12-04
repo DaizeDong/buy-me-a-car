@@ -31,11 +31,13 @@ questionnaire or validation log. Use the
 [research schema](reference/research_schema.md) to assemble structured input.
 
 ```sh
-python skills/orchestrator/scripts/generate_research_report.py --mode live --config cycles/session/research_config.json --output cycles/session/buyer_research.html --to-pdf cycles/session/buyer_research.pdf
+python skills/orchestrator/scripts/generate_research_report.py --mode live --config dossiers/<dossier-id>/research_config.json --output dossiers/<dossier-id>/buyer_research.html --to-pdf dossiers/<dossier-id>/buyer_research.pdf
 ```
 
-Live relative paths resolve under private DATA. Keep
-`master_comparison.md` alongside the report. When a scenario has fictional buyer
+Live relative paths resolve under the companion's `data/` and must sit in a
+place `layout.json` declares; each delivered report is one self-contained folder
+under `dossiers`. Keep `master_comparison.md` and the evidence the report cites in
+that folder. When a scenario has fictional buyer
 criteria but real source observations, use live private storage and label every
 fictional criterion as an assumption; never turn observed inventory into public
 demo fixtures. List asking prices as asking prices, leave missing fees unknown,
@@ -93,8 +95,8 @@ page.
 
 ## Build a real proposal
 
-1. Resolve the private DATA directory with `tools/runtime_paths.py`. Create and
-   store the config and source artifacts there. Never use a path in the public
+1. Resolve the dossier folder with `tools/runtime_paths.py dossiers --sub <dossier-id>
+   --write`. Create and store the config and source artifacts there. Never use a path in the public
    repository for real buyer information or source observations.
 2. Read each source. Record its date, provenance, hash, and the fields it supports.
    Require written OTD quotes for the same registration jurisdiction, with their
@@ -106,7 +108,7 @@ page.
    following paths are not relative to the public working tree:
 
 ```sh
-python skills/orchestrator/scripts/generate_dossier.py --mode live --config dossiers/session/config.yaml --output dossiers/session/proposal.html --to-pdf dossiers/session/proposal.pdf
+python skills/orchestrator/scripts/generate_dossier.py --mode live --config dossiers/<dossier-id>/config.yaml --output dossiers/<dossier-id>/proposal.html --to-pdf dossiers/<dossier-id>/proposal.pdf
 ```
 
 5. Open the PDF and inspect every page for legibility, clipping, broken tables,

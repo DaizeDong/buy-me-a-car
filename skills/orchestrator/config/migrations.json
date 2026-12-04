@@ -10,6 +10,12 @@
         {"from": ".firecrawl", "to": "data/fee-sources"},
         {"from": "data/data/eval", "to": "data/eval"}
       ]
+    },
+    {
+      "from": 1, "to": 2, "kind": "layout", "layout": "v2.json",
+      "summary": "Adopt layout.json: the companion follows one tree with a description on every node (cycles, dossiers, inbox, fee sources); the retention register is dropped because protection is now a node attribute, and the inbox ledger lock moves to the machine-local root",
+      "data_moves": [{"from": "data/inbox/state.json", "to": "data/inbox/ledger.json"}],
+      "data_deletes": ["data/retention.json", "data/inbox/state.json.lock"]
     }
   ]
 }
