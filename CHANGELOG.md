@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here (Keep a Changelog style).
 
+## [1.3.0] - 2026-12-04
+
+### Changed
+- The companion follows `layout.json`: one tree with a description on every node (`cycles/{cycle}/` with criteria revisions, captures, outreach and feedback; self-contained `dossiers/`; the inbox ledger and exchange; fee sources), replacing `storage.contract.json`. Code and docs resolve records by address: `python tools/runtime_paths.py <address> [name=value ...] [--sub REL] [--write]`.
+- Paths handed to `generate_research_report.py`, `generate_dossier.py`, `email_policy.py` and `inbox_state.py` must fall inside a node the skill writes; anything else is refused.
+- The inbox ledger is `data/inbox/ledger.json` and its lock is machine-local; `inbox_state.py --state` is removed.
+- Config schema 2. Run `config_cli.py migrate`, then `--apply`, regenerate the companion README and commit in the companion. The migration writes `.gitignore` and `.companion`, renames `data/inbox/state.json` to `data/inbox/ledger.json`, and deletes `data/retention.json` and the old ledger lock.
+- The vendored config loader is refreshed to v2.
+
+### Removed
+- `tools/storage_retention.py`, its schema, `retention.json.example` and the generated-area admission check: protection is now the `protect` attribute of the `cycles` and `dossiers` nodes, and retirement goes through skill-smith's storage tool.
+- `BUY_ME_A_CAR_DATA_DIR`; `BUY_ME_A_CAR_CONFIG` is the only selector.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added
